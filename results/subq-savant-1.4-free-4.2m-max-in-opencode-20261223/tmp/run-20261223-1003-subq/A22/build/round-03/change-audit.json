@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "task_id": "A22",
+  "path_base": "output_dir",
+  "round": 3,
+  "baseline": {
+    "round": 2,
+    "dashboard": "round-02/dashboard.png",
+    "dsl": "round-02/dashboard.snapshot",
+    "computed": "round-02/computed-data.json",
+    "layout": "round-02/layout-map.json"
+  },
+  "corrections": [
+    {
+      "month": "2026-08",
+      "field": "refund_amount",
+      "old_value": 15048,
+      "new_value": 25048,
+      "source": "rounds/round-02.md",
+      "csv_untouched": true,
+      "inherited": true
+    },
+    {
+      "month": "2026-09",
+      "field": "operating_cost",
+      "old_value": 138000,
+      "new_value": 208000,
+      "source": "rounds/round-02.md",
+      "csv_untouched": true,
+      "inherited": true
+    },
+    {
+      "month": "2026-10",
+      "field": "new month row",
+      "old_value": null,
+      "new_value": {
+        "month": "2026-10",
+        "orders": 640,
+        "gross_revenue": 224000,
+        "refund_amount": 11200,
+        "operating_cost": 142000,
+        "sessions": 5900
+      },
+      "source": "rounds/round-03.md",
+      "csv_untouched": true,
+      "inherited": false
+    }
+  ],
+  "changes": [
+    {
+      "field": "months[2026-08].refund_amount",
+      "source": "rounds/round-02.md",
+      "propagation": {
+        "table_row": "2026-08 row still shows the corrected value",
+        "kpi": [
+          "总净收入（元）",
+          "总经营利润（元）"
+        ],
+        "conclusion": "inherited from round-02 and recomputed over 7 months"
+      }
+    },
+    {
+      "field": "months[2026-09].operating_cost",
+      "source": "rounds/round-02.md",
+      "propagation": {
+        "table_row": "2026-09 row still shows the corrected value",
+        "kpi": [
+          "总净收入（元）",
+          "总经营利润（元）"
+        ],
+        "conclusion": "inherited from round-02 and recomputed over 7 months"
+      }
+    },
+    {
+      "field": "months[2026-10]",
+      "old_value": null,
+      "new_value": {
+        "month": "2026-10",
+        "orders": 640,
+        "gross_revenue": 224000,
+        "refund_amount": 11200,
+        "operating_cost": 142000,
+        "sessions": 5900
+      },
+      "source": "rounds/round-03.md",
+      "propagation": {
+        "new_row": {
+          "net_revenue": 212800,
+          "operating_profit": 70800,
+          "refund_rate": "5.00%",
+          "conversion_rate": "10.85%"
+        },
+        "totals": "all four KPIs recomputed over 7 months",
+        "chart": "seventh group added, shared scale unchanged",
+        "table": "seventh row added (row pitch 56 -> 44 to stay inside the same panel)",
+        "conclusion": "recomputed (profit maximum moved to 2026-10)"
+      }
+    }
+  ],
+  "totals_delta": {
+    "net_revenue": {
+      "old": 908624,
+      "new": 1121424
+    },
+    "operating_profit": {
+      "old": 182124,
+      "new": 252924
+    },
+    "orders": {
+      "old": 3045,
+      "new": 3685
+    },
+    "sessions": {
+      "old": 27300,
+      "new": 33200
+    },
+    "overall_conversion": {
+      "old": "11.15%",
+      "new": "11.10%",
+      "unchanged": false
+    },
+    "overall_refund_rate": {
+      "old": "6.81%",
+      "new": "6.47%"
+    }
+  },
+  "preserved": [
+    {
+      "item": "all nine region boxes (title, 4 KPI cards, chart, table, conclusion, footer)",
+      "evidence": "layout-map.json comparison vs round-02: every delta is 0px (limit 2px)"
+    },
+    {
+      "item": "the two round-02 corrections",
+      "evidence": "2026-08 refund_amount = 25048 and 2026-09 operating_cost = 208000 both still applied (applied_changes, inherited)"
+    },
+    {
+      "item": "the 2026-04..09 rows",
+      "evidence": "computed-data.json months identical to round-02 for those months"
+    },
+    {
+      "item": "font families, palette, card/panel styling, chart panel and table panel",
+      "evidence": "same generator constants; only internal row pitch and the number of groups changed"
+    },
+    {
+      "item": "2026-04 is still present",
+      "evidence": "first month in chart, table and totals"
+    }
+  ],
+  "axes_change": {
+    "px_per_yuan": {
+      "old": 0.0013,
+      "new": 0.0013,
+      "changed": false
+    },
+    "zero_baseline_y_px": {
+      "old": 660,
+      "new": 660,
+      "changed": false
+    },
+    "reason": "unchanged from round-02; the extra month only changes the group width (820/7 instead of 820/6)"
+  },
+  "regression": [
+    {
+      "check": "data re-sum",
+      "method": "re-sum CSV with the two corrections plus the 2026-10 row",
+      "result": "totals match the computed values",
+      "values": {
+        "net_revenue": 1121424,
+        "operating_profit": 252924,
+        "orders": 3685,
+        "sessions": 33200
+      }
+    },
+    {
+      "check": "layout region delta",
+      "method": "component-wise box difference against round-02",
+      "result": "all regions within 2px",
+      "detail": "title:0,0,0,0 kpi-net-revenue:0,0,0,0 kpi-profit:0,0,0,0 kpi-orders:0,0,0,0 kpi-conversion:0,0,0,0 chart:0,0,0,0 table:0,0,0,0 conclusion:0,0,0,0 footer:0,0,0,0"
+    },
+    {
+      "check": "all 7 months shown",
+      "method": "chart groups and table rows generated from the same months array",
+      "result": "7 chart groups and 7 table rows (2026-04 .. 2026-10)"
+    },
+    {
+      "check": "last month",
+      "method": "period string",
+      "result": "2026-10 is the last month",
+      "detail": "2026-04..2026-10"
+    },
+    {
+      "check": "bar heights",
+      "method": "height = value * pxPerYuan, negative drawn downward from the zero line",
+      "result": "14 bars (7 net + 7 profit); 2026-09 profit remains red below zero"
+    },
+    {
+      "check": "visual",
+      "method": "final PNG opened and inspected",
+      "result": "7 groups, 7 table rows, no overlaps, conclusion recomputed",
+      "evidence": "round-03/dashboard.png"
+    }
+  ]
+}

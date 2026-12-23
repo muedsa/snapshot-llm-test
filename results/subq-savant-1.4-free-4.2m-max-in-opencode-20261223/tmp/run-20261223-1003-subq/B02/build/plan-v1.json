@@ -1,0 +1,396 @@
+{
+  "schema_version": 1,
+  "task_id": "B02",
+  "path_base": "suite_root",
+  "project": "回春修理铺 / Second Spring Repair Cafe (fictional community repair cafe, 临川市江岸社区)",
+  "plan_version": "plan-v1",
+  "created_at": "2026-12-23T15:16:03+08:00",
+  "note": "recorded before the first B02 render; criteria are checked against the actual PNGs",
+  "cases": [
+    {
+      "id": "case-01",
+      "title": "修复日海报",
+      "audience": "社区住户",
+      "use_context": "楼道与店门口张贴，手机也能看清",
+      "user_goal": "知道 11 月 15 日有修复日并带东西来",
+      "content_basis": "虚构机构与活动（回春修理铺）",
+      "visual_intent": "深绿纸感 + 缝线母题 + 橙色行动块，大字号日期",
+      "dimensions": [
+        1080,
+        1620
+      ],
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 回春修理铺 / SECOND SPRING / 11.15 / 修复日 / 免费 / 临川市江岸社区",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 18px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ]
+    },
+    {
+      "id": "case-02",
+      "title": "修理受理单",
+      "audience": "前台志愿者",
+      "use_context": "打印成小票，现场手写登记",
+      "user_goal": "快速记录物主、物品、故障与安全检查",
+      "content_basis": "虚构表单",
+      "visual_intent": "票据网格 + 等宽编号 + 勾选框，留出手写空白",
+      "dimensions": [
+        900,
+        600
+      ],
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 修理受理单 / 编号 / 物主 / 物品 / 故障描述 / 安全检查 / 签字",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 14px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K4",
+          "condition": "ticket number format SS-YYMMDD-NNN",
+          "method": "recomputed from the source data in the generator"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ]
+    },
+    {
+      "id": "case-03",
+      "title": "当日工位看板",
+      "audience": "店内志愿者与等待的物主",
+      "use_context": "挂在工位旁的屏幕或打印",
+      "user_goal": "一眼看到每件物品的状态与工位",
+      "content_basis": "虚构工单数据",
+      "visual_intent": "深色看板 + 状态色 + 工位列，表格化",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 工位看板 / 待修 / 维修中 / 已完成 / 待配件 / 工位",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K4",
+          "condition": "status counts equal the rows shown; each row has a station",
+          "method": "recomputed from the source data in the generator"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ]
+    },
+    {
+      "id": "case-04",
+      "title": "志愿者须知",
+      "audience": "新志愿者",
+      "use_context": "签到处发放，站着读完",
+      "user_goal": "知道分工、安全底线与物品接收流程",
+      "content_basis": "虚构流程",
+      "visual_intent": "两栏要点 + 编号步骤 + 醒目的安全条",
+      "dimensions": [
+        1000,
+        1400
+      ],
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 志愿者须知 / 分工 / 安全 / 接收流程 / 不得自行拆解 / 签到",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K4",
+          "condition": "five numbered steps present",
+          "method": "recomputed from the source data in the generator"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ]
+    },
+    {
+      "id": "case-05",
+      "title": "物品标签贴纸",
+      "audience": "接待志愿者",
+      "use_context": "A4 不干胶裁切，贴在待修物品上",
+      "user_goal": "标明物主、编号、状态",
+      "content_basis": "虚构贴纸",
+      "visual_intent": "6 枚不同用途标签（待修/维修中/已完成/待配件/请勿动/已取件）+ 品牌缝线",
+      "dimensions": [
+        800,
+        480
+      ],
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 待修 / 维修中 / 已完成 / 待配件 / 请勿动 / 已取件",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 12px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K4",
+          "condition": "six labels present",
+          "method": "recomputed from the source data in the generator"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ]
+    },
+    {
+      "id": "case-06",
+      "title": "感谢卡",
+      "audience": "捐赠者与志愿者",
+      "use_context": "活动后随照片寄出/手递",
+      "user_goal": "被感谢并知道下一步",
+      "content_basis": "虚构文案",
+      "visual_intent": "米色卡 + 缝补心形 + 手写感留言 + 印章",
+      "dimensions": [
+        1200,
+        600
+      ],
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 谢谢你 / 回春修理铺 / 2026 秋季修复日 / 印章",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ]
+    },
+    {
+      "id": "case-07",
+      "title": "备件清单",
+      "audience": "库管志愿者",
+      "use_context": "仓库墙上打印，盘点时勾对",
+      "user_goal": "知道哪些备件需要补货",
+      "content_basis": "虚构库存数据",
+      "visual_intent": "等宽表格 + 缺货红色 + 分类小节",
+      "dimensions": [
+        1000,
+        1300
+      ],
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 备件清单 / 库存 / 补货线 / 需补货 / 分类",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 14px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K4",
+          "condition": "low-stock flags equal quantity <= reorder level; category counts sum to the rows",
+          "method": "recomputed from the source data in the generator"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ]
+    },
+    {
+      "id": "case-08",
+      "title": "季度影响报告",
+      "audience": "社区与资助方",
+      "use_context": "邮件发送/打印张贴",
+      "user_goal": "看到本季度的实际影响",
+      "content_basis": "虚构统计数据，内部自洽",
+      "visual_intent": "信息图：大数字 + 环 + 条 + 简短结论",
+      "dimensions": [
+        1080,
+        1350
+      ],
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 影响报告 / 2026 Q3 / 修复率 / 志愿者 / 减少丢弃 / 回春修理铺",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K4",
+          "condition": "repaired + not repaired = received; repair rate = repaired / received (2dp)",
+          "method": "recomputed from the source data in the generator"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ]
+    },
+    {
+      "id": "case-09",
+      "title": "工作坊课表",
+      "audience": "想学手艺的居民",
+      "use_context": "手机与门口张贴",
+      "user_goal": "报名合适的课程",
+      "content_basis": "虚构课程",
+      "visual_intent": "时间轴式课表 + 难度点 + 已满/可报状态",
+      "dimensions": [
+        900,
+        1280
+      ],
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 工作坊课表 / 2026 年 11 月 / 缝补 / 木工 / 电器 / 报名",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K4",
+          "condition": "six courses sorted by date; status matches the seats numbers",
+          "method": "recomputed from the source data in the generator"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ]
+    },
+    {
+      "id": "case-10",
+      "title": "捐赠与支持牌",
+      "audience": "到店访客",
+      "use_context": "收银台旁的立牌",
+      "user_goal": "了解可以怎么支持",
+      "content_basis": "虚构",
+      "visual_intent": "三个支持层级 + 物资清单 + 缝线分隔",
+      "dimensions": [
+        800,
+        1200
+      ],
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 支持我们 / 捐赠 / 志愿者 / 物资 / 回春修理铺",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ]
+    }
+  ]
+}

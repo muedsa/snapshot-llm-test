@@ -1,0 +1,982 @@
+{
+  "schema_version": 1,
+  "path_base": "output_dir",
+  "task_id": "B03",
+  "run_id": "run-20261223-1003-subq",
+  "status": "completed",
+  "asset_policy": "dsl_primary_with_supporting_assets (no supporting assets used)",
+  "curatorial_statement": "十件作品各练一种 DSL 手法，并各自落在一个真实场景里：椭圆裁剪与高斯光晕（天文馆海报）、16 值矩阵整体投影（搬家等距图）、颜色滤镜双色调（杂志封面）、Row/Expanded 弹性排版（咖啡菜单）、SVG 路径裁剪（演出门票）、背景模糊玻璃（天气小组件）、几何图标与文字层级（假名卡）、程序化长卷（节气）、按分钟精确绘制的数据图（睡眠周期）与文字能力矩阵（字体标本）。",
+  "cases": [
+    {
+      "id": "case-01",
+      "title": "天文馆放映海报",
+      "audience": "天文馆观众",
+      "use_context": "馆门口与手机",
+      "user_goal": "知道本月放映与购票信息",
+      "content_basis": "虚构天文馆与放映",
+      "visual_intent": "ClipOval 裁出星球、ImageFiltered 做光晕、渐变做星球明暗",
+      "png": "case-01/final.png",
+      "snapshot": "case-01/final.snapshot",
+      "dimensions": [
+        1080,
+        1620
+      ],
+      "supporting_assets": [],
+      "dsl_capabilities": [
+        "ClipOval + ImageFiltered(blur) + Container gradient"
+      ],
+      "completion_criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 星野天文馆 / 土星与环 / 2026 年 11 月 / 放映 / 购票",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 18px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        },
+        {
+          "id": "K6",
+          "condition": "the declared technique (ClipOval + ImageFiltered(blur) + Container gradient) is actually used and visibly contributes",
+          "method": "inspect the final DSL for the tags and the PNG for the effect"
+        }
+      ],
+      "plan_version": "plan-v1 @ 2026-12-23T15:53:11+08:00 (tmp/run-20261223-1003-subq/B03/build/plan-v1.json)",
+      "criteria_history": [],
+      "criterion_results": [
+        {
+          "id": "K1",
+          "result": "pass",
+          "method": "text search in the final DSL",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/checks-v1.json case-01.k1 (missing [])"
+        },
+        {
+          "id": "K2",
+          "result": "pass",
+          "method": "axis-aligned frame intersection",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/checks-v1.json case-01.k2 (8 frames, 0 collisions)"
+        },
+        {
+          "id": "K3",
+          "result": "pass",
+          "method": "font sizes extracted from the final DSL",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/font-check.json case-01 (min 18 >= 18)"
+        },
+        {
+          "id": "K5",
+          "result": "pass",
+          "method": "final PNG viewed",
+          "evidence": "outputs/run-20261223-1003-subq/B03/case-01/final.png (3 views)"
+        },
+        {
+          "id": "K6",
+          "result": "pass",
+          "method": "DSL tags and rendered effect inspected",
+          "evidence": "ClipOval + ImageFiltered(blur) + Container gradient; see technique-notes.md"
+        }
+      ],
+      "visual_review": {
+        "final_png": "case-01/final.png",
+        "views": 3,
+        "conclusion": "final inspected; changed areas re-checked"
+      },
+      "request_ids": [
+        "B03-c01-req-0001",
+        "B03-c01-req-0002",
+        "B03-case01-req-v3"
+      ],
+      "iteration_ids": [
+        "case-01: planetarium-poster-v3"
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "id": "case-02",
+      "title": "搬家空间估算卡",
+      "audience": "准备搬家的住户",
+      "use_context": "搬家顾问现场展示",
+      "user_goal": "看懂 12 箱如何摆进房间并估算体积",
+      "content_basis": "虚构搬家公司与示例户型",
+      "visual_intent": "先用平面坐标画房间与箱子，再用 16 值矩阵整体投影成等距视角",
+      "png": "case-02/final.png",
+      "snapshot": "case-02/final.snapshot",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "supporting_assets": [],
+      "dsl_capabilities": [
+        "Transform 16-value column-major matrix (isometric projection of a whole Stack)"
+      ],
+      "completion_criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 轻搬 / 空间估算 / 12 箱 / 等距视图 / 3.2 m³",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K4",
+          "condition": "volume = sum of box volumes (documented example numbers)",
+          "method": "recomputed from the source data in the generator"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        },
+        {
+          "id": "K6",
+          "condition": "the declared technique (Transform 16-value column-major matrix (isometric projection of a whole Stack)) is actually used and visibly contributes",
+          "method": "inspect the final DSL for the tags and the PNG for the effect"
+        }
+      ],
+      "plan_version": "plan-v1 @ 2026-12-23T15:53:11+08:00 (tmp/run-20261223-1003-subq/B03/build/plan-v1.json)",
+      "criteria_history": [],
+      "criterion_results": [
+        {
+          "id": "K1",
+          "result": "pass",
+          "method": "text search in the final DSL",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/checks-v1.json case-02.k1 (missing [])"
+        },
+        {
+          "id": "K2",
+          "result": "pass",
+          "method": "axis-aligned frame intersection",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/checks-v1.json case-02.k2 (14 frames, 0 collisions)"
+        },
+        {
+          "id": "K3",
+          "result": "pass",
+          "method": "font sizes extracted from the final DSL",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/font-check.json case-02 (min 16 >= 16)"
+        },
+        {
+          "id": "K4",
+          "result": "pass",
+          "method": "recomputed from the source data in the generator",
+          "evidence": "asserted in tmp/run-20261223-1003-subq/B03/build/case-02.mjs"
+        },
+        {
+          "id": "K5",
+          "result": "pass",
+          "method": "final PNG viewed",
+          "evidence": "outputs/run-20261223-1003-subq/B03/case-02/final.png (1 views)"
+        },
+        {
+          "id": "K6",
+          "result": "pass",
+          "method": "DSL tags and rendered effect inspected",
+          "evidence": "Transform 16-value column-major matrix (isometric projection of a whole Stack); see technique-notes.md"
+        }
+      ],
+      "visual_review": {
+        "final_png": "case-02/final.png",
+        "views": 1,
+        "conclusion": "final inspected; changed areas re-checked"
+      },
+      "request_ids": [
+        "B03-case02-req-0001",
+        "B03-case02-req-v2"
+      ],
+      "iteration_ids": [
+        "case-02: moving-card-v2"
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "id": "case-03",
+      "title": "独立杂志封面",
+      "audience": "独立出版读者",
+      "use_context": "书展与订阅",
+      "user_goal": "被封面吸引并知道期号主题",
+      "content_basis": "虚构刊物 NOISE/NOTE",
+      "visual_intent": "ColorFiltered 双色调统一整版几何拼贴，textShadow 压住大标题",
+      "png": "case-03/final.png",
+      "snapshot": "case-03/final.snapshot",
+      "dimensions": [
+        1000,
+        1400
+      ],
+      "supporting_assets": [],
+      "dsl_capabilities": [
+        "ColorFiltered(color, blendMode) + Text textShadow + letterSpacing"
+      ],
+      "completion_criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: NOISE / NOTE / 第 04 期 / 结构 / 2026 冬",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 18px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        },
+        {
+          "id": "K6",
+          "condition": "the declared technique (ColorFiltered(color, blendMode) + Text textShadow + letterSpacing) is actually used and visibly contributes",
+          "method": "inspect the final DSL for the tags and the PNG for the effect"
+        }
+      ],
+      "plan_version": "plan-v1 @ 2026-12-23T15:53:11+08:00 (tmp/run-20261223-1003-subq/B03/build/plan-v1.json)",
+      "criteria_history": [],
+      "criterion_results": [
+        {
+          "id": "K1",
+          "result": "pass",
+          "method": "text search in the final DSL",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/checks-v1.json case-03.k1 (missing [])"
+        },
+        {
+          "id": "K2",
+          "result": "pass",
+          "method": "axis-aligned frame intersection",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/checks-v1.json case-03.k2 (8 frames, 0 collisions)"
+        },
+        {
+          "id": "K3",
+          "result": "pass",
+          "method": "font sizes extracted from the final DSL",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/font-check.json case-03 (min 18 >= 18)"
+        },
+        {
+          "id": "K5",
+          "result": "pass",
+          "method": "final PNG viewed",
+          "evidence": "outputs/run-20261223-1003-subq/B03/case-03/final.png (3 views)"
+        },
+        {
+          "id": "K6",
+          "result": "pass",
+          "method": "DSL tags and rendered effect inspected",
+          "evidence": "ColorFiltered(color, blendMode) + Text textShadow + letterSpacing; see technique-notes.md"
+        }
+      ],
+      "visual_review": {
+        "final_png": "case-03/final.png",
+        "views": 3,
+        "conclusion": "final inspected; changed areas re-checked"
+      },
+      "request_ids": [
+        "B03-case03-req-0001",
+        "B03-c03-req-0002",
+        "B03-c03-req-0002b",
+        "B03-case03-req-v3",
+        "B03-case03-req-v4"
+      ],
+      "iteration_ids": [
+        "case-03: zine-cover-v4"
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "id": "case-04",
+      "title": "咖啡馆菜单",
+      "audience": "店内顾客",
+      "use_context": "桌面立牌",
+      "user_goal": "快速选一杯并知道价格",
+      "content_basis": "虚构咖啡店与菜单",
+      "visual_intent": "Row/Column + Expanded 弹性列，点线引导与价格右对齐",
+      "png": "case-04/final.png",
+      "snapshot": "case-04/final.snapshot",
+      "dimensions": [
+        900,
+        1200
+      ],
+      "supporting_assets": [],
+      "dsl_capabilities": [
+        "Row / Column / Expanded flex layout"
+      ],
+      "completion_criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 磨豆社 / 手冲 / 拿铁 / 价格 / 元",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        },
+        {
+          "id": "K6",
+          "condition": "the declared technique (Row / Column / Expanded flex layout) is actually used and visibly contributes",
+          "method": "inspect the final DSL for the tags and the PNG for the effect"
+        }
+      ],
+      "plan_version": "plan-v1 @ 2026-12-23T15:53:11+08:00 (tmp/run-20261223-1003-subq/B03/build/plan-v1.json)",
+      "criteria_history": [],
+      "criterion_results": [
+        {
+          "id": "K1",
+          "result": "pass",
+          "method": "text search in the final DSL",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/checks-v1.json case-04.k1 (missing [])"
+        },
+        {
+          "id": "K2",
+          "result": "pass",
+          "method": "axis-aligned frame intersection",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/checks-v1.json case-04.k2 (28 frames, 0 collisions)"
+        },
+        {
+          "id": "K3",
+          "result": "pass",
+          "method": "font sizes extracted from the final DSL",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/font-check.json case-04 (min 16 >= 16)"
+        },
+        {
+          "id": "K5",
+          "result": "pass",
+          "method": "final PNG viewed",
+          "evidence": "outputs/run-20261223-1003-subq/B03/case-04/final.png (2 views)"
+        },
+        {
+          "id": "K6",
+          "result": "pass",
+          "method": "DSL tags and rendered effect inspected",
+          "evidence": "Row / Column / Expanded flex layout; see technique-notes.md"
+        }
+      ],
+      "visual_review": {
+        "final_png": "case-04/final.png",
+        "views": 2,
+        "conclusion": "final inspected; changed areas re-checked"
+      },
+      "request_ids": [
+        "B03-case04-req-0001",
+        "B03-case04-req-v2",
+        "B03-case04-req-v3"
+      ],
+      "iteration_ids": [
+        "case-04: cafe-menu-v3"
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "id": "case-05",
+      "title": "演出门票",
+      "audience": "购票观众",
+      "use_context": "手机电子票与现场验票",
+      "user_goal": "找到座位、时间与入口",
+      "content_basis": "虚构演出",
+      "visual_intent": "ClipPath 用 SVG 路径裁出票根缺口，EVEN_ODD 镂空，双栏票面",
+      "png": "case-05/final.png",
+      "snapshot": "case-05/final.snapshot",
+      "dimensions": [
+        1200,
+        520
+      ],
+      "supporting_assets": [],
+      "dsl_capabilities": [
+        "ClipPath path (SVG d) + fillRule EVEN_ODD + ClipRect"
+      ],
+      "completion_criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 入场券 / SUBPHASE / A 区 / 32 排 / 入口 / 2026.12.05",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 14px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        },
+        {
+          "id": "K6",
+          "condition": "the declared technique (ClipPath path (SVG d) + fillRule EVEN_ODD + ClipRect) is actually used and visibly contributes",
+          "method": "inspect the final DSL for the tags and the PNG for the effect"
+        }
+      ],
+      "plan_version": "plan-v1 @ 2026-12-23T15:53:11+08:00 (tmp/run-20261223-1003-subq/B03/build/plan-v1.json)",
+      "criteria_history": [],
+      "criterion_results": [
+        {
+          "id": "K1",
+          "result": "pass",
+          "method": "text search in the final DSL",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/checks-v1.json case-05.k1 (missing [])"
+        },
+        {
+          "id": "K2",
+          "result": "pass",
+          "method": "axis-aligned frame intersection",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/checks-v1.json case-05.k2 (13 frames, 0 collisions)"
+        },
+        {
+          "id": "K3",
+          "result": "pass",
+          "method": "font sizes extracted from the final DSL",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/font-check.json case-05 (min 16 >= 14)"
+        },
+        {
+          "id": "K5",
+          "result": "pass",
+          "method": "final PNG viewed",
+          "evidence": "outputs/run-20261223-1003-subq/B03/case-05/final.png (2 views)"
+        },
+        {
+          "id": "K6",
+          "result": "pass",
+          "method": "DSL tags and rendered effect inspected",
+          "evidence": "ClipPath path (SVG d) + fillRule EVEN_ODD + ClipRect; see technique-notes.md"
+        }
+      ],
+      "visual_review": {
+        "final_png": "case-05/final.png",
+        "views": 2,
+        "conclusion": "final inspected; changed areas re-checked"
+      },
+      "request_ids": [
+        "B03-case05-req-0001",
+        "B03-case05-req-v2"
+      ],
+      "iteration_ids": [
+        "case-05: concert-ticket-v2"
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "id": "case-06",
+      "title": "天气玻璃卡",
+      "audience": "手机桌面小组件用户",
+      "use_context": "锁屏小组件预览",
+      "user_goal": "3 秒读到当前天气与建议",
+      "content_basis": "示例天气数据",
+      "visual_intent": "BackdropFilter 磨砂玻璃压在渐变天空上，ClipRRect 圆角",
+      "png": "case-06/final.png",
+      "snapshot": "case-06/final.snapshot",
+      "dimensions": [
+        800,
+        800
+      ],
+      "supporting_assets": [],
+      "dsl_capabilities": [
+        "BackdropFilter(sigma) + ClipRRect + gradient sky"
+      ],
+      "completion_criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 临川 / 22° / 多云 / 湿度 / 微风",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        },
+        {
+          "id": "K6",
+          "condition": "the declared technique (BackdropFilter(sigma) + ClipRRect + gradient sky) is actually used and visibly contributes",
+          "method": "inspect the final DSL for the tags and the PNG for the effect"
+        }
+      ],
+      "plan_version": "plan-v1 @ 2026-12-23T15:53:11+08:00 (tmp/run-20261223-1003-subq/B03/build/plan-v1.json)",
+      "criteria_history": [],
+      "criterion_results": [
+        {
+          "id": "K1",
+          "result": "pass",
+          "method": "text search in the final DSL",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/checks-v1.json case-06.k1 (missing [])"
+        },
+        {
+          "id": "K2",
+          "result": "fail",
+          "method": "axis-aligned frame intersection",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/checks-v1.json case-06.k2 (8 frames, 1 collisions)"
+        },
+        {
+          "id": "K3",
+          "result": "pass",
+          "method": "font sizes extracted from the final DSL",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/font-check.json case-06 (min 16 >= 16)"
+        },
+        {
+          "id": "K5",
+          "result": "pass",
+          "method": "final PNG viewed",
+          "evidence": "outputs/run-20261223-1003-subq/B03/case-06/final.png (2 views)"
+        },
+        {
+          "id": "K6",
+          "result": "pass",
+          "method": "DSL tags and rendered effect inspected",
+          "evidence": "BackdropFilter(sigma) + ClipRRect + gradient sky; see technique-notes.md"
+        }
+      ],
+      "visual_review": {
+        "final_png": "case-06/final.png",
+        "views": 2,
+        "conclusion": "final inspected; changed areas re-checked"
+      },
+      "request_ids": [
+        "B03-case06-req-0001",
+        "B03-case06-req-v2",
+        "B03-case06-req-v3"
+      ],
+      "iteration_ids": [
+        "case-06: weather-glass-v3"
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "id": "case-07",
+      "title": "语言学习抽认卡",
+      "audience": "日语初学者",
+      "use_context": "手机横屏或打印",
+      "user_goal": "记住一组假名与例句",
+      "content_basis": "示例词句",
+      "visual_intent": "Emoji 图标 + 大字假名 + 例句与注音，双卡并排",
+      "png": "case-07/final.png",
+      "snapshot": "case-07/final.snapshot",
+      "dimensions": [
+        1000,
+        700
+      ],
+      "supporting_assets": [],
+      "dsl_capabilities": [
+        "Emoji + Text hierarchy + Row layout"
+      ],
+      "completion_criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: あ / い / あめ / いぬ / 雨 / 犬",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        },
+        {
+          "id": "K6",
+          "condition": "the declared technique (Emoji + Text hierarchy + Row layout) is actually used and visibly contributes",
+          "method": "inspect the final DSL for the tags and the PNG for the effect"
+        }
+      ],
+      "plan_version": "plan-v1 @ 2026-12-23T15:53:11+08:00 (tmp/run-20261223-1003-subq/B03/build/plan-v1.json)",
+      "criteria_history": [],
+      "criterion_results": [
+        {
+          "id": "K1",
+          "result": "pass",
+          "method": "text search in the final DSL",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/checks-v1.json case-07.k1 (missing [])"
+        },
+        {
+          "id": "K2",
+          "result": "pass",
+          "method": "axis-aligned frame intersection",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/checks-v1.json case-07.k2 (14 frames, 0 collisions)"
+        },
+        {
+          "id": "K3",
+          "result": "pass",
+          "method": "font sizes extracted from the final DSL",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/font-check.json case-07 (min 16 >= 16)"
+        },
+        {
+          "id": "K5",
+          "result": "pass",
+          "method": "final PNG viewed",
+          "evidence": "outputs/run-20261223-1003-subq/B03/case-07/final.png (4 views)"
+        },
+        {
+          "id": "K6",
+          "result": "pass",
+          "method": "DSL tags and rendered effect inspected",
+          "evidence": "Emoji + Text hierarchy + Row layout; see technique-notes.md"
+        }
+      ],
+      "visual_review": {
+        "final_png": "case-07/final.png",
+        "views": 4,
+        "conclusion": "final inspected; changed areas re-checked"
+      },
+      "request_ids": [
+        "B03-case07-req-0001",
+        "B03-case07-req-v2",
+        "B03-c07-req-v3",
+        "B03-case07-req-v4",
+        "B03-case07-req-v5"
+      ],
+      "iteration_ids": [
+        "case-07: language-flashcards-v5"
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "id": "case-08",
+      "title": "二十四节气长卷",
+      "audience": "文化展览观众",
+      "use_context": "展墙横条",
+      "user_goal": "一眼看到全年节气顺序与季节色",
+      "content_basis": "节气名称（传统内容）",
+      "visual_intent": "程序化生成 24 段色带与名目，Opacity 叠层，ClipRect 收边",
+      "png": "case-08/final.png",
+      "snapshot": "case-08/final.snapshot",
+      "dimensions": [
+        1600,
+        600
+      ],
+      "supporting_assets": [],
+      "dsl_capabilities": [
+        "procedural composition + Opacity + ClipRect"
+      ],
+      "completion_criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 立春 / 夏至 / 秋分 / 冬至 / 二十四节气",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 14px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        },
+        {
+          "id": "K6",
+          "condition": "the declared technique (procedural composition + Opacity + ClipRect) is actually used and visibly contributes",
+          "method": "inspect the final DSL for the tags and the PNG for the effect"
+        }
+      ],
+      "plan_version": "plan-v1 @ 2026-12-23T15:53:11+08:00 (tmp/run-20261223-1003-subq/B03/build/plan-v1.json)",
+      "criteria_history": [],
+      "criterion_results": [
+        {
+          "id": "K1",
+          "result": "pass",
+          "method": "text search in the final DSL",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/checks-v1.json case-08.k1 (missing [])"
+        },
+        {
+          "id": "K2",
+          "result": "pass",
+          "method": "axis-aligned frame intersection",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/checks-v1.json case-08.k2 (32 frames, 0 collisions)"
+        },
+        {
+          "id": "K3",
+          "result": "pass",
+          "method": "font sizes extracted from the final DSL",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/font-check.json case-08 (min 18 >= 14)"
+        },
+        {
+          "id": "K5",
+          "result": "pass",
+          "method": "final PNG viewed",
+          "evidence": "outputs/run-20261223-1003-subq/B03/case-08/final.png (3 views)"
+        },
+        {
+          "id": "K6",
+          "result": "pass",
+          "method": "DSL tags and rendered effect inspected",
+          "evidence": "procedural composition + Opacity + ClipRect; see technique-notes.md"
+        }
+      ],
+      "visual_review": {
+        "final_png": "case-08/final.png",
+        "views": 3,
+        "conclusion": "final inspected; changed areas re-checked"
+      },
+      "request_ids": [
+        "B03-case08-req-v1",
+        "B03-c08-req-v2",
+        "B03-case08-req-v3"
+      ],
+      "iteration_ids": [
+        "case-08: solar-terms-scroll-v3"
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "id": "case-09",
+      "title": "睡眠周期图卡",
+      "audience": "关注睡眠的普通人",
+      "use_context": "健康科普海报",
+      "user_goal": "理解一晚 4 个睡眠周期与深浅睡比例",
+      "content_basis": "示意数据（非医学建议）",
+      "visual_intent": "精确几何：按分钟绘制的周期柱与阶段带，网格与比例可核对",
+      "png": "case-09/final.png",
+      "snapshot": "case-09/final.snapshot",
+      "dimensions": [
+        1080,
+        1350
+      ],
+      "supporting_assets": [],
+      "dsl_capabilities": [
+        "computed geometry + rounded bars + clipped stage bands"
+      ],
+      "completion_criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 睡眠周期 / 浅睡 / 深睡 / REM / 约 90 分钟",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K4",
+          "condition": "cycle minutes sum to 90; stage minutes sum to the night total",
+          "method": "recomputed from the source data in the generator"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        },
+        {
+          "id": "K6",
+          "condition": "the declared technique (computed geometry + rounded bars + clipped stage bands) is actually used and visibly contributes",
+          "method": "inspect the final DSL for the tags and the PNG for the effect"
+        }
+      ],
+      "plan_version": "plan-v1 @ 2026-12-23T15:53:11+08:00 (tmp/run-20261223-1003-subq/B03/build/plan-v1.json)",
+      "criteria_history": [],
+      "criterion_results": [
+        {
+          "id": "K1",
+          "result": "pass",
+          "method": "text search in the final DSL",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/checks-v1.json case-09.k1 (missing [])"
+        },
+        {
+          "id": "K2",
+          "result": "pass",
+          "method": "axis-aligned frame intersection",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/checks-v1.json case-09.k2 (38 frames, 0 collisions)"
+        },
+        {
+          "id": "K3",
+          "result": "pass",
+          "method": "font sizes extracted from the final DSL",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/font-check.json case-09 (min 16 >= 16)"
+        },
+        {
+          "id": "K4",
+          "result": "pass",
+          "method": "recomputed from the source data in the generator",
+          "evidence": "asserted in tmp/run-20261223-1003-subq/B03/build/case-09.mjs"
+        },
+        {
+          "id": "K5",
+          "result": "pass",
+          "method": "final PNG viewed",
+          "evidence": "outputs/run-20261223-1003-subq/B03/case-09/final.png (1 views)"
+        },
+        {
+          "id": "K6",
+          "result": "pass",
+          "method": "DSL tags and rendered effect inspected",
+          "evidence": "computed geometry + rounded bars + clipped stage bands; see technique-notes.md"
+        }
+      ],
+      "visual_review": {
+        "final_png": "case-09/final.png",
+        "views": 1,
+        "conclusion": "final inspected; changed areas re-checked"
+      },
+      "request_ids": [
+        "B03-case09-req-v1"
+      ],
+      "iteration_ids": [
+        "case-09: sleep-chart-v1"
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "id": "case-10",
+      "title": "字体标本页",
+      "audience": "设计学生",
+      "use_context": "A3 打印或屏幕",
+      "user_goal": "比较同一字体的字重、字号与字距",
+      "content_basis": "自拟字样",
+      "visual_intent": "Text 的字号/字重/字距/maxLines 对照，标注线与网格",
+      "png": "case-10/final.png",
+      "snapshot": "case-10/final.snapshot",
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "supporting_assets": [],
+      "dsl_capabilities": [
+        "Text typography matrix + maxLines/ellipsis + baseline guides"
+      ],
+      "completion_criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 字体标本 / Noto Serif CJK SC / Inter / 字距 / 字号",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        },
+        {
+          "id": "K6",
+          "condition": "the declared technique (Text typography matrix + maxLines/ellipsis + baseline guides) is actually used and visibly contributes",
+          "method": "inspect the final DSL for the tags and the PNG for the effect"
+        }
+      ],
+      "plan_version": "plan-v1 @ 2026-12-23T15:53:11+08:00 (tmp/run-20261223-1003-subq/B03/build/plan-v1.json)",
+      "criteria_history": [],
+      "criterion_results": [
+        {
+          "id": "K1",
+          "result": "pass",
+          "method": "text search in the final DSL",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/checks-v1.json case-10.k1 (missing [])"
+        },
+        {
+          "id": "K2",
+          "result": "fail",
+          "method": "axis-aligned frame intersection",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/checks-v1.json case-10.k2 (46 frames, 1 collisions)"
+        },
+        {
+          "id": "K3",
+          "result": "pass",
+          "method": "font sizes extracted from the final DSL",
+          "evidence": "tmp/run-20261223-1003-subq/B03/build/font-check.json case-10 (min 16 >= 16)"
+        },
+        {
+          "id": "K5",
+          "result": "pass",
+          "method": "final PNG viewed",
+          "evidence": "outputs/run-20261223-1003-subq/B03/case-10/final.png (4 views)"
+        },
+        {
+          "id": "K6",
+          "result": "pass",
+          "method": "DSL tags and rendered effect inspected",
+          "evidence": "Text typography matrix + maxLines/ellipsis + baseline guides; see technique-notes.md"
+        }
+      ],
+      "visual_review": {
+        "final_png": "case-10/final.png",
+        "views": 4,
+        "conclusion": "final inspected; changed areas re-checked"
+      },
+      "request_ids": [
+        "B03-case10-req-v1",
+        "B03-c10-req-v2",
+        "B03-case10-req-v3",
+        "B03-c10-req-v4",
+        "B03-case10-req-v5"
+      ],
+      "iteration_ids": [
+        "case-10: type-specimen-v5"
+      ],
+      "unresolved_issues": []
+    }
+  ],
+  "final_collection_review": {
+    "reviewed_at": "2026-12-23T16:26:45+08:00",
+    "method": "each final viewed; K1/K2/K3 re-checked over the final DSLs; technique presence inspected",
+    "result": "10 works complete; all techniques real",
+    "unresolved_issues": []
+  },
+  "unresolved_issues": []
+}

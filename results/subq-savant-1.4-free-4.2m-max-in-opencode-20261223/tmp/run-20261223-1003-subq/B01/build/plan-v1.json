@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "task_id": "B01",
+  "path_base": "suite_root",
+  "plan_version": "plan-v1",
+  "created_at": "2026-12-23T14:36:49+08:00",
+  "note": "recorded before the first B01 render; criteria are checked against the actual PNGs",
+  "cases": [
+    {
+      "id": "case-01",
+      "title": "急诊分诊电子看板",
+      "audience": "急诊分诊护士与值班主管",
+      "use_context": "分诊台常亮显示屏，2-3 米外扫读",
+      "user_goal": "一眼看清等待患者的危急程度、排序与超时提醒",
+      "content_basis": "自拟合成患者数据（虚构姓名与病例，非真实患者）",
+      "visual_intent": "深色高对比信息墙：ESI 五级色阶、等待时长条形、超时红边",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 急诊分诊看板 / 等待中 / 危急 / 平均等待 / ESI 分级 / 床位 / 图例",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the generator"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes recorded per text run"
+        },
+        {
+          "id": "K4",
+          "condition": "waiting count equals the rows shown; average wait equals the mean of the row waits; rows sorted by acuity then wait",
+          "method": "recomputed from the source data in the generator"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ]
+    },
+    {
+      "id": "case-02",
+      "title": "电子音乐节阵容海报",
+      "audience": "电子音乐节潜在观众",
+      "use_context": "手机竖屏浏览与 A2 打印张贴",
+      "user_goal": "记住阵容分层、日期地点与购票信息",
+      "content_basis": "虚构音乐节 SUBPHASE 与 18 组虚构艺人",
+      "visual_intent": "编辑式大字排版，横向色带与错位楼层，夜间霓虹感",
+      "dimensions": [
+        1080,
+        1620
+      ],
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: SUBPHASE / 2026.12.04-06 / 滨海艺术仓 / 三日通票 / subphase.example.org",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the generator"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 18px at the target size",
+          "method": "font sizes recorded per text run"
+        },
+        {
+          "id": "K4",
+          "condition": "18 artists listed exactly once; day split counts 6/6/6",
+          "method": "recomputed from the source data in the generator"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ]
+    },
+    {
+      "id": "case-03",
+      "title": "登机牌与行李牌",
+      "audience": "出港旅客",
+      "use_context": "手机钱包里的登机牌，机场快速扫视",
+      "user_goal": "5 秒内读到登机口、座位、登机与起飞时间",
+      "content_basis": "虚构航班与乘客（LL218，非真实航班）",
+      "visual_intent": "米白票据 + 等宽数据列 + 撕口虚线 + 示意条码，信息优先",
+      "dimensions": [
+        1200,
+        640
+      ],
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: BOARDING PASS / LL218 / PVG / SFO / D52 / 32A / LIN/CHUAN / 14:10 / 15:05 / 行李牌",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the generator"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 14px at the target size",
+          "method": "font sizes recorded per text run"
+        },
+        {
+          "id": "K4",
+          "condition": "boarding 14:10 is before departure 15:05; seat appears on both pass and tag",
+          "method": "recomputed from the source data in the generator"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ]
+    },
+    {
+      "id": "case-04",
+      "title": "今夜观星指南",
+      "audience": "初学者天文爱好者",
+      "use_context": "平板或 A4 打印，户外弱光下看",
+      "user_goal": "知道今晚看什么、朝哪看、用什么难度",
+      "content_basis": "示例观测清单（非实时星历，月相为示意）",
+      "visual_intent": "夜蓝底 + 星点场 + 细线星图 + 月相盘，安静克制",
+      "dimensions": [
+        1000,
+        1400
+      ],
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 今夜观星指南 / 2026-11-07 / 月相 / M31 仙女座大星系 / 木星 / 昴星团 / 提示",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the generator"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes recorded per text run"
+        },
+        {
+          "id": "K4",
+          "condition": "three targets each with direction, time window and difficulty; moon drawing matches the stated phase name",
+          "method": "recomputed from the source data in the generator"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ]
+    },
+    {
+      "id": "case-05",
+      "title": "手冲咖啡冲煮卡",
+      "audience": "手冲咖啡爱好者",
+      "use_context": "厨房墙面卡或手机速查",
+      "user_goal": "按参数与分段注水冲一杯 V60",
+      "content_basis": "虚构豆单与自定参数（示例配方）",
+      "visual_intent": "米色纸感、环形风味轮、精确数值表、步骤编号",
+      "dimensions": [
+        1000,
+        1000
+      ],
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 15 g / 250 g / 93°C / 2:30 / 风味轮 / 0:00 / 0:45 / 1:15 / 1:45",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the generator"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes recorded per text run"
+        },
+        {
+          "id": "K4",
+          "condition": "pour masses sum to 250 g; cumulative times increasing",
+          "method": "recomputed from the source data in the generator"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ]
+    },
+    {
+      "id": "case-06",
+      "title": "末班车一览",
+      "audience": "夜间通勤者",
+      "use_context": "手机或站台立柱打印",
+      "user_goal": "在 22:15 时判断还能赶上哪班末班车",
+      "content_basis": "虚构线路与时刻（示例站点，非实际运营数据）",
+      "visual_intent": "深蓝时刻板 + 线路色 + 等宽时间列 + 当前时间游标",
+      "dimensions": [
+        900,
+        1280
+      ],
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 末班车一览 / 中央广场 / 22:15 / 1 号线 / 2 号线 / 3 号线 / 4 号线 / 5 号线 / 6 号线",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the generator"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes recorded per text run"
+        },
+        {
+          "id": "K4",
+          "condition": "six lines listed; rows sorted by departure time; current-time cursor between the right rows",
+          "method": "recomputed from the source data in the generator"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ]
+    },
+    {
+      "id": "case-07",
+      "title": "博物馆展签",
+      "audience": "博物馆参观者",
+      "use_context": "展柜旁的实体标牌（800x1100）",
+      "user_goal": "了解展品是什么、何时何地、为何重要",
+      "content_basis": "虚构展品「青釉莲纹碗」与虚构博物馆",
+      "visual_intent": "暖白纸、衬线大标题、大量留白、一条细线，安静",
+      "dimensions": [
+        800,
+        1100
+      ],
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 青釉莲纹碗 / 南宋 / 临川市博物馆 / 展品编号 / 材质 / 尺寸",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the generator"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 18px at the target size",
+          "method": "font sizes recorded per text run"
+        },
+        {
+          "id": "K4",
+          "condition": "diameter/height/weight units consistent; accession id format one string",
+          "method": "recomputed from the source data in the generator"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ]
+    },
+    {
+      "id": "case-08",
+      "title": "月度对账单",
+      "audience": "账户持有人",
+      "use_context": "A4 打印或 PDF 类比例查看",
+      "user_goal": "逐笔核对支出并看分类合计",
+      "content_basis": "虚构账户、虚构商户、可验算的整数金额",
+      "visual_intent": "浅色票据、细表格线、金额右对齐、红绿收支、分类小计",
+      "dimensions": [
+        1000,
+        1350
+      ],
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 月度对账单 / 2026-10 / 期初余额 / 期末余额 / 合计 / 分类",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the generator"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 14px at the target size",
+          "method": "font sizes recorded per text run"
+        },
+        {
+          "id": "K4",
+          "condition": "running balance starts at opening and ends at closing; sum of amounts equals closing - opening; category subtotals sum to total debits",
+          "method": "recomputed from the source data in the generator"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ]
+    },
+    {
+      "id": "case-09",
+      "title": "植物养护卡",
+      "audience": "室内植物新手",
+      "use_context": "贴在花盆边或手机保存",
+      "user_goal": "正确掌握绿萝的光照、浇水、温度与宠物安全",
+      "content_basis": "常见园艺常识（示例，非兽医建议）",
+      "visual_intent": "绿色系分区卡 + 叶形几何插图 + 四季频率表",
+      "dimensions": [
+        720,
+        1080
+      ],
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 绿萝 / Epipremnum aureum / 光照 / 浇水 / 温度 / 对宠物有毒 / 春夏秋冬",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the generator"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 18px at the target size",
+          "method": "font sizes recorded per text run"
+        },
+        {
+          "id": "K4",
+          "condition": "season frequencies form one table row per season; light/temperature values carry units",
+          "method": "recomputed from the source data in the generator"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ]
+    },
+    {
+      "id": "case-10",
+      "title": "开源发布说明",
+      "audience": "使用 snapkit 的开发者",
+      "use_context": "浏览器或 README 配图（1200x900）",
+      "user_goal": "快速了解 v2.4.0 的新增、修复、破坏性变更与升级步骤",
+      "content_basis": "虚构项目 snapkit 与虚构变更记录",
+      "visual_intent": "深色代码风、等宽字体、diff 色标、版本横幅",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: snapkit / v2.4.0 / 新增 / 修复 / 破坏性变更 / 升级指引 / 贡献者",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the generator"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 15px at the target size",
+          "method": "font sizes recorded per text run"
+        },
+        {
+          "id": "K4",
+          "condition": "listed item counts under each heading match the heading numbers; upgrade command appears exactly once",
+          "method": "recomputed from the source data in the generator"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ]
+    }
+  ]
+}

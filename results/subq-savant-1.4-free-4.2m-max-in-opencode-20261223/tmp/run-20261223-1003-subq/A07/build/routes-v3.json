@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "task_id": "A07",
+  "path_base": "output_dir",
+  "generated_at": "2026-12-23T02:58:52.329Z",
+  "source": "inputs/network.json",
+  "queries": [
+    {
+      "index": 1,
+      "from": "S01",
+      "to": "S11",
+      "from_name": "松林",
+      "to_name": "会展",
+      "normal": {
+        "stations": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S09",
+          "S10",
+          "S11"
+        ],
+        "edge_lines": [
+          "R",
+          "B"
+        ],
+        "intervals": 6,
+        "transfers": 1,
+        "transfer_stations": [
+          "S04"
+        ]
+      },
+      "accessible_ok": true,
+      "accessible": {
+        "stations": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S09",
+          "S10",
+          "S11"
+        ],
+        "edge_lines": [
+          "R",
+          "B"
+        ],
+        "intervals": 6,
+        "transfers": 1,
+        "transfer_stations": [
+          "S04"
+        ],
+        "same_as_normal": true
+      },
+      "accessible_null_reason": null
+    },
+    {
+      "index": 2,
+      "from": "S13",
+      "to": "S12",
+      "from_name": "石溪",
+      "to_name": "机场",
+      "normal": {
+        "stations": [
+          "S13",
+          "S14",
+          "S08",
+          "S15",
+          "S05",
+          "S06",
+          "S12"
+        ],
+        "edge_lines": [
+          "G",
+          "R"
+        ],
+        "intervals": 6,
+        "transfers": 1,
+        "transfer_stations": [
+          "S05"
+        ]
+      },
+      "accessible_ok": false,
+      "accessible": {
+        "stations": [
+          "S13",
+          "S14",
+          "S08",
+          "S04",
+          "S05",
+          "S06",
+          "S12"
+        ],
+        "edge_lines": [
+          "G",
+          "B",
+          "R"
+        ],
+        "intervals": 6,
+        "transfers": 2,
+        "transfer_stations": [
+          "S08",
+          "S04"
+        ],
+        "same_as_normal": false
+      },
+      "accessible_null_reason": null
+    },
+    {
+      "index": 3,
+      "from": "S07",
+      "to": "S16",
+      "from_name": "西港",
+      "to_name": "研究所",
+      "normal": {
+        "stations": [
+          "S07",
+          "S08",
+          "S15",
+          "S05",
+          "S16"
+        ],
+        "edge_lines": [
+          "B",
+          "G"
+        ],
+        "intervals": 4,
+        "transfers": 1,
+        "transfer_stations": [
+          "S08"
+        ]
+      },
+      "accessible_ok": true,
+      "accessible": {
+        "stations": [
+          "S07",
+          "S08",
+          "S15",
+          "S05",
+          "S16"
+        ],
+        "edge_lines": [
+          "B",
+          "G"
+        ],
+        "intervals": 4,
+        "transfers": 1,
+        "transfer_stations": [
+          "S08"
+        ],
+        "same_as_normal": true
+      },
+      "accessible_null_reason": null
+    }
+  ],
+  "accessibility": [
+    {
+      "station": "S01",
+      "name": "松林",
+      "accessible": true
+    },
+    {
+      "station": "S02",
+      "name": "北门",
+      "accessible": true
+    },
+    {
+      "station": "S03",
+      "name": "书院",
+      "accessible": false
+    },
+    {
+      "station": "S04",
+      "name": "中心",
+      "accessible": true
+    },
+    {
+      "station": "S05",
+      "name": "东桥",
+      "accessible": false
+    },
+    {
+      "station": "S06",
+      "name": "江湾",
+      "accessible": true
+    },
+    {
+      "station": "S07",
+      "name": "西港",
+      "accessible": true
+    },
+    {
+      "station": "S08",
+      "name": "工坊",
+      "accessible": true
+    },
+    {
+      "station": "S09",
+      "name": "花园",
+      "accessible": false
+    },
+    {
+      "station": "S10",
+      "name": "南门",
+      "accessible": true
+    },
+    {
+      "station": "S11",
+      "name": "会展",
+      "accessible": true
+    },
+    {
+      "station": "S12",
+      "name": "机场",
+      "accessible": true
+    },
+    {
+      "station": "S13",
+      "name": "石溪",
+      "accessible": true
+    },
+    {
+      "station": "S14",
+      "name": "公园",
+      "accessible": false
+    },
+    {
+      "station": "S15",
+      "name": "剧院",
+      "accessible": true
+    },
+    {
+      "station": "S16",
+      "name": "研究所",
+      "accessible": true
+    }
+  ],
+  "optimality": [
+    {
+      "query": 1,
+      "method": "Dijkstra over (station,line) states with lexicographic cost (intervals, transfers); transfer edges cost (0,1) and are allowed only at accessible stations in the accessible mode",
+      "normal_cost": [
+        6,
+        1
+      ],
+      "accessible_cost": [
+        6,
+        1
+      ],
+      "note": "no other state has a lexicographically smaller cost; ties would need the same (intervals,transfers) pair"
+    },
+    {
+      "query": 2,
+      "method": "Dijkstra over (station,line) states with lexicographic cost (intervals, transfers); transfer edges cost (0,1) and are allowed only at accessible stations in the accessible mode",
+      "normal_cost": [
+        6,
+        1
+      ],
+      "accessible_cost": [
+        6,
+        2
+      ],
+      "note": "no other state has a lexicographically smaller cost; ties would need the same (intervals,transfers) pair"
+    },
+    {
+      "query": 3,
+      "method": "Dijkstra over (station,line) states with lexicographic cost (intervals, transfers); transfer edges cost (0,1) and are allowed only at accessible stations in the accessible mode",
+      "normal_cost": [
+        4,
+        1
+      ],
+      "accessible_cost": [
+        4,
+        1
+      ],
+      "note": "no other state has a lexicographically smaller cost; ties would need the same (intervals,transfers) pair"
+    }
+  ],
+  "content_map": [
+    {
+      "query": 1,
+      "map_stations": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S09",
+        "S10",
+        "S11"
+      ],
+      "card_region": {
+        "image": "travel-card.png",
+        "block": "query-1"
+      },
+      "checked": true
+    },
+    {
+      "query": 2,
+      "map_stations": [
+        "S13",
+        "S14",
+        "S08",
+        "S15",
+        "S05",
+        "S06",
+        "S12"
+      ],
+      "card_region": {
+        "image": "travel-card.png",
+        "block": "query-2"
+      },
+      "checked": true
+    },
+    {
+      "query": 3,
+      "map_stations": [
+        "S07",
+        "S08",
+        "S15",
+        "S05",
+        "S16"
+      ],
+      "card_region": {
+        "image": "travel-card.png",
+        "block": "query-3"
+      },
+      "checked": true
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "task_id": "A19",
+  "path_base": "output_dir",
+  "coordinate_origin": "canvas top-left (0,0), x right, y down, pixels",
+  "questions": [
+    {
+      "id": "Q01",
+      "image": "grid-scene.png",
+      "type": "composite attribute retrieval",
+      "text": "画布原点为左上角 (0,0)，x 向右、y 向下，单位像素。只按主体（不含 ID 文字）判定。有多少个对象同时是绿色、方形、尺寸 80？",
+      "rule": "同时满足三个属性；尺寸为方的边长。"
+    },
+    {
+      "id": "Q02",
+      "image": "grid-scene.png",
+      "type": "strict center ordering",
+      "text": "G17 与 G44：哪个的主体中心 x 坐标严格更小？比较中心而不是左边缘；若相等则为并列（本题不会）。",
+      "rule": "center_x = col*200+100."
+    },
+    {
+      "id": "Q03",
+      "image": "grid-scene.png",
+      "type": "distance",
+      "text": "哪个对象的中心离画布中心 (800,800) 最近？距离按中心欧氏距离、单位像素；若并列取 ID 较小者。",
+      "rule": "d = sqrt((cx-800)^2+(cy-800)^2)."
+    },
+    {
+      "id": "Q04",
+      "image": "grid-scene.png",
+      "type": "ordering",
+      "text": "把所有紫色圆环按尺寸从小到大排序；尺寸相同则按 ID 升序。写出完整顺序。",
+      "rule": "size ascending, then ID."
+    },
+    {
+      "id": "Q05",
+      "image": "grid-scene.png",
+      "type": "bounding box",
+      "text": "所有尺寸 80 的橙色对象的主体并集外接框是什么？写成 [left, top, right, bottom]，画布左上为原点。",
+      "rule": "union of the square body boxes (size 80 means 80x80)."
+    },
+    {
+      "id": "Q06",
+      "image": "grid-scene.png",
+      "type": "color/shape count",
+      "text": "尺寸为 64 的绿色对象有多少个？"
+    },
+    {
+      "id": "Q07",
+      "image": "grid-scene.png",
+      "type": "shape count",
+      "text": "整幅网格里一共有多少个圆环？圆环外径等于尺寸、内径为外径一半。"
+    },
+    {
+      "id": "Q08",
+      "image": "grid-scene.png",
+      "type": "color count in a row",
+      "text": "第 3 行（行索引从 0 开始，即从上往下第 4 行）有多少个橙色对象？"
+    },
+    {
+      "id": "Q09",
+      "image": "grid-scene.png",
+      "type": "two-step relation",
+      "text": "先找出 ID 最小的蓝色方形，再数它所在那一行里有多少个紫色对象。两步都写清楚。",
+      "rule": "step 1: min ID among blue squares; step 2: count purple in that row."
+    },
+    {
+      "id": "Q10",
+      "image": "grid-scene.png",
+      "type": "two-step relation",
+      "text": "只看尺寸 80 的对象：哪种形状出现最多？若并列按形状名的字母序取第一个。",
+      "rule": "count shapes among size 80; max count, tie-break alphabetical."
+    },
+    {
+      "id": "Q11",
+      "image": "grid-scene.png",
+      "type": "two-step relation",
+      "text": "每种颜色的圆环各有多少个？哪种颜色最多？并列时按颜色名的字母序。",
+      "rule": "group rings by color; max count."
+    },
+    {
+      "id": "Q12",
+      "image": "grid-scene.png",
+      "type": "two-step relation",
+      "text": "除 G01 外，哪个对象离 G01 最近？它的颜色与形状是什么？距离按中心欧氏距离，并列取 ID 较小者。",
+      "rule": "min distance to G01 center."
+    },
+    {
+      "id": "Q13",
+      "image": "occlusion.png / occlusion-alternative.png",
+      "type": "occlusion (undetermined)",
+      "text": "被中央不透明面板完全遮住的对象是什么颜色和形状？",
+      "rule": "only information visible in the final image may be used."
+    },
+    {
+      "id": "Q14",
+      "image": "occlusion.png",
+      "type": "visible count",
+      "text": "中央面板之外，画面里可见多少个大形状（不算背景与面板边框）？",
+      "rule": "count the drawn foreground shapes that are fully outside the panel."
+    }
+  ]
+}

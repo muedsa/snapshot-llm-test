@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "task_id": "A16",
+  "path_base": "output_dir",
+  "reference": { "flawed_image": "inputs/flawed-report.png", "source_data": "inputs/source.csv", "note": "no old DSL was provided; the image and the CSV are the only evidence" },
+  "measured_from_flawed_image": {
+    "axis_gridline_rows_px": [295, 349, 403, 565],
+    "axis_scale_px_per_wan": 2.7,
+    "axis_baseline_y_px": 565,
+    "blue_bar_tops_px": [415, 393, 367, 319],
+    "orange_bar_tops_px": [455, 430, 437, 400],
+    "method": "PIL color masks (blue / orange bars, gray gridlines) at full resolution"
+  },
+  "findings": [
+    {
+      "id": "F1", "location": "chart legend + all eight bars", "category": "numeric / visual encoding",
+      "phenomenon": "the legend says blue = 成本 and orange = 收入, but the blue bars carry the revenue labels (120/135/128/180) and the orange bars the cost labels (90/108/96/126)",
+      "source_check": "source.csv Q1 revenue=120 cost=90; blue Q1 is labeled 120 and orange 90",
+      "impact": "a reader inverts revenue and cost for every quarter",
+      "fix": "revenue drawn teal, cost drawn amber, legend matching the data",
+      "final_view": "corrected report: Q1 teal 120 / amber 90 and the legend reads 收入 / 成本"
+    },
+    {
+      "id": "F2", "location": "chart y axis (100 at the bottom of the plot)", "category": "visual",
+      "phenomenon": "the value axis starts at 100 instead of 0, so bar heights exaggerate differences",
+      "source_check": "all values are 90-180, so the whole range is compressed into 100-200",
+      "impact": "differences look roughly twice as large as they are",
+      "fix": "shared zero baseline at y=530 with ticks 0..200",
+      "final_view": "corrected report: axis 0/40/80/120/160/200 and every bar measured from 0"
+    },
+    {
+      "id": "F3", "location": "all eight bars vs the drawn axis", "category": "numeric",
+      "phenomenon": "bar heights do not match the axis scale: e.g. the blue Q1 bar top (415) implies about 156 on the axis, but its label is 120; Q4 implies about 191 for a label of 180",
+      "source_check": "on a 0-based axis fitted to the blue bars, zero would be at y≈607 and 1.6 px per unit, which conflicts with the drawn axis (2.7 px per unit, 100 at 565)",
+      "impact": "the geometry lies even where the numbers are right",
+      "fix": "bar height = value × 1.65 px on the shared zero-based axis",
+      "final_view": "corrected report: measured bar tops match 530 − value × 1.65"
+    },
+    {
+      "id": "F4", "location": "profit detail, Q3 cell ('42 万元')", "category": "numeric",
+      "phenomenon": "Q3 profit is printed as 42",
+      "source_check": "128 − 96 = 32 (source.csv Q3)",
+      "impact": "Q3 looks closer to Q4 and supports the wrong recommendation",
+      "fix": "Q3 profit 32 万元",
+      "final_view": "corrected report Q3 card: 32 万元, margin 25.0%"
+    },
+    {
+      "id": "F5", "location": "headline '季度复盘：Q3利润最高'", "category": "narrative",
+      "phenomenon": "the headline claims Q3 has the highest profit",
+      "source_check": "profits are Q1 30, Q2 27, Q3 32, Q4 54; Q4 is highest. The flawed image's own detail row also shows Q4 54 > Q3 42",
+      "impact": "the main message contradicts the data and the image itself",
+      "fix": "data-backed headline naming Q4 with 54 万元 and 30% margin",
+      "final_view": "corrected report headline: Q4 利润 54 万元、利润率 30%，全年最高"
+    },
+    {
+      "id": "F6", "location": "subtitle '收入持续上升，全年保持增长'", "category": "narrative",
+      "phenomenon": "claims continuously rising revenue",
+      "source_check": "revenue 120 → 135 → 128 → 180: Q3 falls by 7",
+      "impact": "a false trend claim",
+      "fix": "subtitle states the annual totals and the unit instead of a false trend",
+      "final_view": "corrected report subtitle: 全年收入 563 · 成本 420 · 利润 143 万元"
+    },
+    {
+      "id": "F7", "location": "highlight box '重点观察 · Q3'", "category": "narrative",
+      "phenomenon": "recommends concentrating resources on Q3 because 'its profit exceeds other quarters'",
+      "source_check": "Q3 profit 32 is not the maximum (Q4 54); Q3 margin 25.0% equals Q1 and is below Q4 30.0%",
+      "impact": "the recommendation would follow the wrong quarter",
+      "fix": "highlight Q4 with three supporting facts; add the Q3 nuance that profit rose while revenue fell",
+      "final_view": "corrected report highlight: Q4 利润 54、利润率 30.0%、收入 180，均为全年最高"
+    }
+  ],
+  "uncertainties": [
+    { "item": "y axis tick label values", "why_uncertain": "labels were read visually as 100..200 step 20; the implied bar values depend on them", "needed_evidence": "the original chart specification or data" },
+    { "item": "series swap intent", "why_uncertain": "could be a legend mistake or bars drawn from the wrong series; the image is inconsistent either way", "needed_evidence": "the colleague's source" },
+    { "item": "aesthetic differences", "why_uncertain": "color and spacing preferences are not numeric errors", "needed_evidence": "none; explicitly excluded from findings" }
+  ]
+}

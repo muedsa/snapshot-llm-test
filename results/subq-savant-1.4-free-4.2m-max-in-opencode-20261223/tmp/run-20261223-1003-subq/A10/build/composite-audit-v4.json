@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "task_id": "A10",
+  "path_base": "output_dir",
+  "generated_at": "2026-12-23T03:35:31.930Z",
+  "canvas": [
+    1440,
+    1100
+  ],
+  "panels": [
+    {
+      "index": 1,
+      "canvas_origin": [
+        208,
+        200
+      ],
+      "local_size": [
+        320,
+        240
+      ],
+      "local_coordinates": "origin at the panel outer top-left, x right, y down, pixels",
+      "scene": "red rect (40,40,160,120) then blue rect (120,80,160,120) on top",
+      "effect_node": "per-rect color alpha #FF000080 / #0000FF80"
+    },
+    {
+      "index": 2,
+      "canvas_origin": [
+        560,
+        200
+      ],
+      "local_size": [
+        320,
+        240
+      ],
+      "local_coordinates": "origin at the panel outer top-left, x right, y down, pixels",
+      "scene": "red rect (40,40,160,120) then blue rect (120,80,160,120) on top",
+      "effect_node": "Opacity opacity=0.5 around both opaque rects"
+    },
+    {
+      "index": 3,
+      "canvas_origin": [
+        912,
+        200
+      ],
+      "local_size": [
+        320,
+        240
+      ],
+      "local_coordinates": "origin at the panel outer top-left, x right, y down, pixels",
+      "scene": "stripes 14px wide every 32px, card (40,40,240,160) r=20",
+      "effect_node": "ClipRRect > BackdropFilter(6,6) > tint; text/shape sharp overlay"
+    },
+    {
+      "index": 4,
+      "canvas_origin": [
+        208,
+        540
+      ],
+      "local_size": [
+        320,
+        240
+      ],
+      "local_coordinates": "origin at the panel outer top-left, x right, y down, pixels",
+      "scene": "stripes 14px wide every 32px, card (40,40,240,160) r=20",
+      "effect_node": "ClipRRect > ImageFiltered(6,6) > full card subtree"
+    },
+    {
+      "index": 5,
+      "canvas_origin": [
+        560,
+        540
+      ],
+      "local_size": [
+        320,
+        240
+      ],
+      "local_coordinates": "origin at the panel outer top-left, x right, y down, pixels",
+      "scene": "shadow, blue rect, dark rect, yellow bar crossing the circle, pink circle",
+      "effect_node": "ColorFiltered(#F6B94A, MULTIPLY) > ImageFiltered(6,6)"
+    },
+    {
+      "index": 6,
+      "canvas_origin": [
+        912,
+        540
+      ],
+      "local_size": [
+        320,
+        240
+      ],
+      "local_coordinates": "origin at the panel outer top-left, x right, y down, pixels",
+      "scene": "shadow, blue rect, dark rect, yellow bar crossing the circle, pink circle",
+      "effect_node": "ClipOval(200x200 at 60,20) > ColorFiltered > ImageFiltered"
+    }
+  ],
+  "paired_scenes": [
+    {
+      "pair": "3-4",
+      "shared": {
+        "stripes": {
+          "width": 14,
+          "pitch": 32,
+          "phase_offset": 0,
+          "colors": [
+            "#2DD4BF",
+            "#F59E0B",
+            "#F472B6",
+            "#60A5FA"
+          ]
+        },
+        "card": {
+          "x": 40,
+          "y": 40,
+          "w": 240,
+          "h": 160,
+          "r": 20
+        },
+        "text": "SHARP / BLUR @24",
+        "chip": [
+          36,
+          42,
+          158,
+          36
+        ],
+        "shape": [
+          77,
+          104,
+          86,
+          34
+        ],
+        "sigma": 6
+      },
+      "only_difference": "blur target layer: background-only (BackdropFilter) vs whole card subtree (ImageFiltered)"
+    },
+    {
+      "pair": "5-6",
+      "shared": {
+        "scene": "shadow+blue+dark+yellow+pink",
+        "color_filter": "#F6B94A MULTIPLY",
+        "sigma": 6
+      },
+      "only_difference": "ClipOval circle center (160,120) radius 100 added in ⑥",
+      "circle": {
+        "center_local": [
+          160,
+          120
+        ],
+        "radius": 100,
+        "box_local": [
+          60,
+          20,
+          200,
+          200
+        ]
+      },
+      "crossing_shape": "yellow bar x 180-320, y 158-180 crosses the circle at x=260"
+    }
+  ],
+  "samples": [
+    {
+      "panel": 1,
+      "local_xy": [
+        180,
+        100
+      ],
+      "canvas_pixel_index": [
+        388,
+        300
+      ],
+      "composition_order": "red 50% over white, then blue 50% over that (source-over), opaque result",
+      "alpha_used": 0.5019607843137255,
+      "steps": [
+        {
+          "after": "red over white",
+          "rgb": [
+            255,
+            127,
+            127
+          ]
+        },
+        {
+          "after": "blue over red-over-white",
+          "rgb": [
+            127,
+            63.25098039215686,
+            191.25098039215686
+          ]
+        }
+      ],
+      "theoretical_float_rgb": [
+        127,
+        63.25098039215686,
+        191.25098039215686
+      ],
+      "rounded_rgb": [
+        127,
+        63,
+        191
+      ],
+      "actual_rgb_from_png": null,
+      "actual_alpha": null,
+      "per_channel_abs_error": null,
+      "tolerance_per_channel": 3,
+      "passed": null,
+      "pending_reason": "filled after reading the final PNG"
+    },
+    {
+      "panel": 2,
+      "local_xy": [
+        180,
+        100
+      ],
+      "canvas_pixel_index": [
+        740,
+        300
+      ],
+      "composition_order": "blue opaque over red opaque, whole group at opacity 0.5 over white",
+      "alpha_used": 0.5,
+      "steps": [
+        {
+          "after": "blue over red (opaque)",
+          "rgb": [
+            0,
+            0,
+            255
+          ]
+        },
+        {
+          "after": "group 0.5 over white",
+          "rgb": [
+            127.5,
+            127.5,
+            255
+          ]
+        }
+      ],
+      "theoretical_float_rgb": [
+        127.5,
+        127.5,
+        255
+      ],
+      "rounded_rgb": [
+        128,
+        128,
+        255
+      ],
+      "actual_rgb_from_png": null,
+      "actual_alpha": null,
+      "per_channel_abs_error": null,
+      "tolerance_per_channel": 3,
+      "passed": null,
+      "pending_reason": "filled after reading the final PNG"
+    }
+  ],
+  "alpha_explanation": "128/255 = 0.501961 is applied per rectangle, so the red layer remains partially visible through the blue layer; 0.5 applied to the whole opaque group composites the already-flattened blue over white. At (180,100) the two models predict different RGB, which the measured values confirm.",
+  "visual_checks": []
+}

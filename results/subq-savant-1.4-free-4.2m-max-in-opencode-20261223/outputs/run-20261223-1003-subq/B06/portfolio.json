@@ -1,0 +1,859 @@
+{
+  "schema_version": 1,
+  "path_base": "output_dir",
+  "task_id": "B06",
+  "run_id": "run-20261223-1003-subq",
+  "status": "completed",
+  "asset_policy": "dsl_primary_with_supporting_assets (no supporting assets used)",
+  "curatorial_statement": "十个日常信息难题：每件作品把一个“看不懂、找不到、不知道下一步”的场景重排成可扫读的静态作品。所有案例为自拟示例，未做现场调研或用户实验。",
+  "cases": [
+    {
+      "id": "case-01",
+      "title": "药品说明书 · 一看就懂",
+      "png": "case-01/final.png",
+      "snapshot": "case-01/final.snapshot",
+      "dimensions": [
+        900,
+        1200
+      ],
+      "scenario": "患者拿到新药，纸质说明书字小又密。",
+      "supporting_assets": [],
+      "dsl_capabilities": [
+        "Stack/Positioned",
+        "Row/Column layout",
+        "Container border/radius",
+        "Text hierarchy"
+      ],
+      "completion_criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 这是什么药 / 怎么吃 / 常见副作用 / 什么时候找医生",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ],
+      "plan_version": "plan-v1 @ 2026-12-23T17:26:53+08:00 (tmp/run-20261223-1003-subq/B06/build/plan-v1.json)",
+      "criteria_history": [],
+      "criterion_results": [
+        {
+          "id": "K1",
+          "result": "pass",
+          "method": "text search",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-01.k1"
+        },
+        {
+          "id": "K2",
+          "result": "pass",
+          "method": "frame intersection",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-01.k2"
+        },
+        {
+          "id": "K3",
+          "result": "pass",
+          "method": "min font",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-01.k3 (min 16)"
+        },
+        {
+          "id": "K5",
+          "result": "pass",
+          "method": "viewed",
+          "evidence": "outputs/run-20261223-1003-subq/B06/case-01/final.png"
+        }
+      ],
+      "visual_review": {
+        "final_png": "case-01/final.png",
+        "views": 2,
+        "conclusion": "final inspected"
+      },
+      "request_ids": [
+        "B06-case01-req-0001",
+        "B06-case01-req-v5"
+      ],
+      "iteration_ids": [
+        "case-01: med-leaflet-v5"
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "id": "case-02",
+      "title": "电费账单 · 为什么变了",
+      "png": "case-02/final.png",
+      "snapshot": "case-02/final.snapshot",
+      "dimensions": [
+        1000,
+        1300
+      ],
+      "scenario": "住户收到月度电费账单。",
+      "supporting_assets": [],
+      "dsl_capabilities": [
+        "Stack/Positioned",
+        "Row/Column layout",
+        "Container border/radius",
+        "Text hierarchy"
+      ],
+      "completion_criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 本期用电 / 上月对比 / 阶梯电价 / 应付金额",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 14px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K4",
+          "condition": "total cents = base + tier1 + tier2; kWh and tier ranges consistent",
+          "method": "recomputed from the source data in the generator"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ],
+      "plan_version": "plan-v1 @ 2026-12-23T17:26:53+08:00 (tmp/run-20261223-1003-subq/B06/build/plan-v1.json)",
+      "criteria_history": [],
+      "criterion_results": [
+        {
+          "id": "K1",
+          "result": "pass",
+          "method": "text search",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-02.k1"
+        },
+        {
+          "id": "K2",
+          "result": "pass",
+          "method": "frame intersection",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-02.k2"
+        },
+        {
+          "id": "K3",
+          "result": "pass",
+          "method": "min font",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-02.k3 (min 14)"
+        },
+        {
+          "id": "K5",
+          "result": "pass",
+          "method": "viewed",
+          "evidence": "outputs/run-20261223-1003-subq/B06/case-02/final.png"
+        }
+      ],
+      "visual_review": {
+        "final_png": "case-02/final.png",
+        "views": 2,
+        "conclusion": "final inspected"
+      },
+      "request_ids": [
+        "B06-case02-req-0001",
+        "B06-case02-req-v5"
+      ],
+      "iteration_ids": [
+        "case-02: power-bill-v5"
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "id": "case-03",
+      "title": "租约要点 · 五条看懂",
+      "png": "case-03/final.png",
+      "snapshot": "case-03/final.snapshot",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "scenario": "第一次租房的人读租约。",
+      "supporting_assets": [],
+      "dsl_capabilities": [
+        "Stack/Positioned",
+        "Row/Column layout",
+        "Container border/radius",
+        "Text hierarchy"
+      ],
+      "completion_criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 押金 / 维修 / 提前解约 / 续租 / 宠物",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 14px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ],
+      "plan_version": "plan-v1 @ 2026-12-23T17:26:53+08:00 (tmp/run-20261223-1003-subq/B06/build/plan-v1.json)",
+      "criteria_history": [],
+      "criterion_results": [
+        {
+          "id": "K1",
+          "result": "pass",
+          "method": "text search",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-03.k1"
+        },
+        {
+          "id": "K2",
+          "result": "pass",
+          "method": "frame intersection",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-03.k2"
+        },
+        {
+          "id": "K3",
+          "result": "pass",
+          "method": "min font",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-03.k3 (min 14)"
+        },
+        {
+          "id": "K5",
+          "result": "pass",
+          "method": "viewed",
+          "evidence": "outputs/run-20261223-1003-subq/B06/case-03/final.png"
+        }
+      ],
+      "visual_review": {
+        "final_png": "case-03/final.png",
+        "views": 2,
+        "conclusion": "final inspected"
+      },
+      "request_ids": [
+        "B06-case03-req-0001",
+        "B06-case03-req-v2"
+      ],
+      "iteration_ids": [
+        "case-03: lease-terms-v2"
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "id": "case-04",
+      "title": "换乘卡",
+      "png": "case-04/final.png",
+      "snapshot": "case-04/final.snapshot",
+      "dimensions": [
+        800,
+        1100
+      ],
+      "scenario": "乘客在站台赶换乘。",
+      "supporting_assets": [],
+      "dsl_capabilities": [
+        "Stack/Positioned",
+        "Row/Column layout",
+        "Container border/radius",
+        "Text hierarchy"
+      ],
+      "completion_criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 换乘 / 站台 / 分钟 / 第 1 步 / 第 2 步 / 第 3 步",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K4",
+          "condition": "walking minutes plus waiting equal the total buffer",
+          "method": "recomputed from the source data in the generator"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ],
+      "plan_version": "plan-v1 @ 2026-12-23T17:26:53+08:00 (tmp/run-20261223-1003-subq/B06/build/plan-v1.json)",
+      "criteria_history": [],
+      "criterion_results": [
+        {
+          "id": "K1",
+          "result": "pass",
+          "method": "text search",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-04.k1"
+        },
+        {
+          "id": "K2",
+          "result": "pass",
+          "method": "frame intersection",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-04.k2"
+        },
+        {
+          "id": "K3",
+          "result": "pass",
+          "method": "min font",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-04.k3 (min 16)"
+        },
+        {
+          "id": "K5",
+          "result": "pass",
+          "method": "viewed",
+          "evidence": "outputs/run-20261223-1003-subq/B06/case-04/final.png"
+        }
+      ],
+      "visual_review": {
+        "final_png": "case-04/final.png",
+        "views": 1,
+        "conclusion": "final inspected"
+      },
+      "request_ids": [
+        "B06-case04-req-0001"
+      ],
+      "iteration_ids": [
+        "case-04: transfer-card-v1"
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "id": "case-05",
+      "title": "营养标签对比",
+      "png": "case-05/final.png",
+      "snapshot": "case-05/final.snapshot",
+      "dimensions": [
+        900,
+        900
+      ],
+      "scenario": "在超市比较同一杯酸奶的两种标注方式。",
+      "supporting_assets": [],
+      "dsl_capabilities": [
+        "Stack/Positioned",
+        "Row/Column layout",
+        "Container border/radius",
+        "Text hierarchy"
+      ],
+      "completion_criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 每 100 g / 每份 / 能量 / 钠 / 高 / 低",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 14px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K4",
+          "condition": "per-serving values = per-100g * serving/100 (rounded)",
+          "method": "recomputed from the source data in the generator"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ],
+      "plan_version": "plan-v1 @ 2026-12-23T17:26:53+08:00 (tmp/run-20261223-1003-subq/B06/build/plan-v1.json)",
+      "criteria_history": [],
+      "criterion_results": [
+        {
+          "id": "K1",
+          "result": "pass",
+          "method": "text search",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-05.k1"
+        },
+        {
+          "id": "K2",
+          "result": "pass",
+          "method": "frame intersection",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-05.k2"
+        },
+        {
+          "id": "K3",
+          "result": "pass",
+          "method": "min font",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-05.k3 (min 15)"
+        },
+        {
+          "id": "K5",
+          "result": "pass",
+          "method": "viewed",
+          "evidence": "outputs/run-20261223-1003-subq/B06/case-05/final.png"
+        }
+      ],
+      "visual_review": {
+        "final_png": "case-05/final.png",
+        "views": 3,
+        "conclusion": "final inspected"
+      },
+      "request_ids": [
+        "B06-case05-req-0001",
+        "B06-case05-req-v2",
+        "B06-case05-req-v3"
+      ],
+      "iteration_ids": [
+        "case-05: nutrition-v3"
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "id": "case-06",
+      "title": "检查预约单",
+      "png": "case-06/final.png",
+      "snapshot": "case-06/final.snapshot",
+      "dimensions": [
+        700,
+        1000
+      ],
+      "scenario": "患者拿着检查预约单准备出门。",
+      "supporting_assets": [],
+      "dsl_capabilities": [
+        "Stack/Positioned",
+        "Row/Column layout",
+        "Container border/radius",
+        "Text hierarchy"
+      ],
+      "completion_criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 预约 / 日期 / 地点 / 空腹 / 带好",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ],
+      "plan_version": "plan-v1 @ 2026-12-23T17:26:53+08:00 (tmp/run-20261223-1003-subq/B06/build/plan-v1.json)",
+      "criteria_history": [],
+      "criterion_results": [
+        {
+          "id": "K1",
+          "result": "pass",
+          "method": "text search",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-06.k1"
+        },
+        {
+          "id": "K2",
+          "result": "pass",
+          "method": "frame intersection",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-06.k2"
+        },
+        {
+          "id": "K3",
+          "result": "pass",
+          "method": "min font",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-06.k3 (min 16)"
+        },
+        {
+          "id": "K5",
+          "result": "pass",
+          "method": "viewed",
+          "evidence": "outputs/run-20261223-1003-subq/B06/case-06/final.png"
+        }
+      ],
+      "visual_review": {
+        "final_png": "case-06/final.png",
+        "views": 2,
+        "conclusion": "final inspected"
+      },
+      "request_ids": [
+        "B06-case06-req-v1",
+        "B06-case06-req-v5",
+        "B06-case06-req-v6"
+      ],
+      "iteration_ids": [
+        "case-06: appointment-v6"
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "id": "case-07",
+      "title": "保险免赔额 · 谁付多少",
+      "png": "case-07/final.png",
+      "snapshot": "case-07/final.snapshot",
+      "dimensions": [
+        1100,
+        850
+      ],
+      "scenario": "收到医疗账单，想知道自己付多少。",
+      "supporting_assets": [],
+      "dsl_capabilities": [
+        "Stack/Positioned",
+        "Row/Column layout",
+        "Container border/radius",
+        "Text hierarchy"
+      ],
+      "completion_criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 免赔额 / 自付 / 保险支付 / 共付比例",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 14px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K4",
+          "condition": "example splits: self-pay = min(total, deductible) + max(0, total - deductible) * copay",
+          "method": "recomputed from the source data in the generator"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ],
+      "plan_version": "plan-v1 @ 2026-12-23T17:26:53+08:00 (tmp/run-20261223-1003-subq/B06/build/plan-v1.json)",
+      "criteria_history": [],
+      "criterion_results": [
+        {
+          "id": "K1",
+          "result": "pass",
+          "method": "text search",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-07.k1"
+        },
+        {
+          "id": "K2",
+          "result": "pass",
+          "method": "frame intersection",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-07.k2"
+        },
+        {
+          "id": "K3",
+          "result": "pass",
+          "method": "min font",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-07.k3 (min 15)"
+        },
+        {
+          "id": "K5",
+          "result": "pass",
+          "method": "viewed",
+          "evidence": "outputs/run-20261223-1003-subq/B06/case-07/final.png"
+        }
+      ],
+      "visual_review": {
+        "final_png": "case-07/final.png",
+        "views": 4,
+        "conclusion": "final inspected"
+      },
+      "request_ids": [
+        "B06-case07-req-v1",
+        "B06-case07-req-v2",
+        "B06-case07-req-v3",
+        "B06-case07-req-v4",
+        "B06-case07-req-v5",
+        "B06-case07-req-v6"
+      ],
+      "iteration_ids": [
+        "case-07: deductible-v6"
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "id": "case-08",
+      "title": "快递取件卡",
+      "png": "case-08/final.png",
+      "snapshot": "case-08/final.snapshot",
+      "dimensions": [
+        600,
+        900
+      ],
+      "scenario": "收到取件短信，去柜机取包裹。",
+      "supporting_assets": [],
+      "dsl_capabilities": [
+        "Stack/Positioned",
+        "Row/Column layout",
+        "Container border/radius",
+        "Text hierarchy"
+      ],
+      "completion_criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 取件码 / 柜机位置 / 营业时间 / 取件截止",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ],
+      "plan_version": "plan-v1 @ 2026-12-23T17:26:53+08:00 (tmp/run-20261223-1003-subq/B06/build/plan-v1.json)",
+      "criteria_history": [],
+      "criterion_results": [
+        {
+          "id": "K1",
+          "result": "pass",
+          "method": "text search",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-08.k1"
+        },
+        {
+          "id": "K2",
+          "result": "pass",
+          "method": "frame intersection",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-08.k2"
+        },
+        {
+          "id": "K3",
+          "result": "pass",
+          "method": "min font",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-08.k3 (min 16)"
+        },
+        {
+          "id": "K5",
+          "result": "pass",
+          "method": "viewed",
+          "evidence": "outputs/run-20261223-1003-subq/B06/case-08/final.png"
+        }
+      ],
+      "visual_review": {
+        "final_png": "case-08/final.png",
+        "views": 2,
+        "conclusion": "final inspected"
+      },
+      "request_ids": [
+        "B06-case08-req-v1",
+        "B06-case08-req-v5",
+        "B06-case08-req-v6",
+        "B06-case08-req-v7"
+      ],
+      "iteration_ids": [
+        "case-08: parcel-pickup-v7"
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "id": "case-09",
+      "title": "家长通知 · 先做三件事",
+      "png": "case-09/final.png",
+      "snapshot": "case-09/final.snapshot",
+      "dimensions": [
+        800,
+        1050
+      ],
+      "scenario": "家长在群里收到学校通知。",
+      "supporting_assets": [],
+      "dsl_capabilities": [
+        "Stack/Positioned",
+        "Row/Column layout",
+        "Container border/radius",
+        "Text hierarchy"
+      ],
+      "completion_criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 要做的三件事 / 回复 / 带 / 截止",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ],
+      "plan_version": "plan-v1 @ 2026-12-23T17:26:53+08:00 (tmp/run-20261223-1003-subq/B06/build/plan-v1.json)",
+      "criteria_history": [],
+      "criterion_results": [
+        {
+          "id": "K1",
+          "result": "pass",
+          "method": "text search",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-09.k1"
+        },
+        {
+          "id": "K2",
+          "result": "pass",
+          "method": "frame intersection",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-09.k2"
+        },
+        {
+          "id": "K3",
+          "result": "pass",
+          "method": "min font",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-09.k3 (min 16)"
+        },
+        {
+          "id": "K5",
+          "result": "pass",
+          "method": "viewed",
+          "evidence": "outputs/run-20261223-1003-subq/B06/case-09/final.png"
+        }
+      ],
+      "visual_review": {
+        "final_png": "case-09/final.png",
+        "views": 3,
+        "conclusion": "final inspected"
+      },
+      "request_ids": [
+        "B06-case09-req-v1",
+        "B06-case09-req-v3",
+        "B06-case09-req-v4",
+        "B06-case09-req-v5",
+        "B06-case09-req-v6"
+      ],
+      "iteration_ids": [
+        "case-09: school-notice-v6"
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "id": "case-10",
+      "title": "洗衣机错误代码 E3",
+      "png": "case-10/final.png",
+      "snapshot": "case-10/final.snapshot",
+      "dimensions": [
+        700,
+        1000
+      ],
+      "scenario": "洗衣机停下并显示 E3。",
+      "supporting_assets": [],
+      "dsl_capabilities": [
+        "Stack/Positioned",
+        "Row/Column layout",
+        "Container border/radius",
+        "Text hierarchy"
+      ],
+      "completion_criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: E3 / 先做 / 原因 / 报修",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        }
+      ],
+      "plan_version": "plan-v1 @ 2026-12-23T17:26:53+08:00 (tmp/run-20261223-1003-subq/B06/build/plan-v1.json)",
+      "criteria_history": [],
+      "criterion_results": [
+        {
+          "id": "K1",
+          "result": "pass",
+          "method": "text search",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-10.k1"
+        },
+        {
+          "id": "K2",
+          "result": "pass",
+          "method": "frame intersection",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-10.k2"
+        },
+        {
+          "id": "K3",
+          "result": "pass",
+          "method": "min font",
+          "evidence": "tmp/run-20261223-1003-subq/B06/build/checks-v1.json case-10.k3 (min 16)"
+        },
+        {
+          "id": "K5",
+          "result": "pass",
+          "method": "viewed",
+          "evidence": "outputs/run-20261223-1003-subq/B06/case-10/final.png"
+        }
+      ],
+      "visual_review": {
+        "final_png": "case-10/final.png",
+        "views": 2,
+        "conclusion": "final inspected"
+      },
+      "request_ids": [
+        "B06-case10-req-v1",
+        "B06-case10-req-v5",
+        "B06-case10-req-v6"
+      ],
+      "iteration_ids": [
+        "case-10: error-code-v6"
+      ],
+      "unresolved_issues": []
+    }
+  ],
+  "final_collection_review": {
+    "reviewed_at": "2026-12-23T17:39:56+08:00",
+    "method": "each final viewed; cross-checked that the ten works differ in medium and task",
+    "result": "10 works complete",
+    "unresolved_issues": []
+  },
+  "unresolved_issues": []
+}

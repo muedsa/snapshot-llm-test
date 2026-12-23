@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "task_id": "A24",
+  "path_base": "output_dir",
+  "checks": [
+    {
+      "check": "durations",
+      "method": "end_minute - start_minute == inputs minutes for all 12",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "check": "window",
+      "method": "start >= 0 and end <= 420",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "check": "resources",
+      "method": "per team, half-open [start,end) intervals pairwise non-overlapping; one team per task; a flexible task occupies exactly one team",
+      "passed": true,
+      "violations": [],
+      "team_intervals": {
+        "design": [
+          [
+            0,
+            25
+          ],
+          [
+            25,
+            85
+          ],
+          [
+            90,
+            160
+          ],
+          [
+            160,
+            205
+          ],
+          [
+            205,
+            240
+          ],
+          [
+            240,
+            260
+          ]
+        ],
+        "engineering": [
+          [
+            0,
+            20
+          ],
+          [
+            20,
+            60
+          ],
+          [
+            60,
+            90
+          ],
+          [
+            90,
+            135
+          ],
+          [
+            135,
+            200
+          ],
+          [
+            205,
+            235
+          ]
+        ]
+      }
+    },
+    {
+      "check": "precedence",
+      "method": "every dependency end <= successor start",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "check": "no preemption / all tasks once",
+      "method": "each task appears exactly once and runs contiguously",
+      "passed": true,
+      "detail": "12/12 scheduled"
+    },
+    {
+      "check": "deadline",
+      "method": "finish <= 420",
+      "passed": true,
+      "detail": "finish 260"
+    }
+  ],
+  "lower_bounds": {
+    "critical_path_minutes": 255,
+    "critical_path": [
+      "R12",
+      "R10",
+      "R09",
+      "R07",
+      "R04",
+      "R01"
+    ],
+    "critical_path_basis": "longest dependency chain summing input minutes, ignoring team resources",
+    "total_work_minutes": 485,
+    "resource_work_minutes": 242.5,
+    "resource_basis": "two teams can do at most 2 minutes of work per minute: total_work / 2",
+    "effective_lower_bound": 255,
+    "effective_basis": "max(critical path, resource work)"
+  },
+  "finish": {
+    "finish_minute": 260,
+    "finish_time": "2026-11-07T13:20:00+08:00",
+    "buffer_minutes": 160,
+    "deadline_minute": 420
+  },
+  "optimality": {
+    "feasible": true,
+    "achieved": 260,
+    "lower_bound": 255,
+    "proven_optimal": true,
+    "proof": "exhaustive enumeration of all active schedules with finish <= 259 found none (complete search, not capped), and a feasible schedule with finish 260 exists",
+    "basis": "no schedule can finish earlier: either the lower bound is attained or the exhaustive search under the next integer bound is empty",
+    "search": "greedy list scheduling (all 2^3 team choices, seeded priority orders) gives the incumbent; an exact DFS over orderings and team choices then searches for anything strictly better (start = max(dependency ends, team free)); the DFS completed without hitting its node cap"
+  },
+  "gaps": {
+    "design": [
+      [
+        85,
+        90
+      ],
+      [
+        260,
+        420
+      ]
+    ],
+    "engineering": [
+      [
+        200,
+        205
+      ],
+      [
+        235,
+        420
+      ]
+    ]
+  }
+}

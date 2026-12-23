@@ -1,0 +1,431 @@
+{
+  "schema_version": 1,
+  "task_id": "B03",
+  "path_base": "suite_root",
+  "project": "B03 creative-frontier collection: ten technique-led works, each in a real use scenario",
+  "plan_version": "plan-v1",
+  "created_at": "2026-12-23T15:53:11+08:00",
+  "note": "recorded before the first B03 render; criteria are checked against the actual PNGs",
+  "cases": [
+    {
+      "id": "case-01",
+      "title": "天文馆放映海报",
+      "audience": "天文馆观众",
+      "use_context": "馆门口与手机",
+      "user_goal": "知道本月放映与购票信息",
+      "content_basis": "虚构天文馆与放映",
+      "visual_intent": "ClipOval 裁出星球、ImageFiltered 做光晕、渐变做星球明暗",
+      "dimensions": [
+        1080,
+        1620
+      ],
+      "technique": "ClipOval + ImageFiltered(blur) + Container gradient",
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 星野天文馆 / 土星与环 / 2026 年 11 月 / 放映 / 购票",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 18px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        },
+        {
+          "id": "K6",
+          "condition": "the declared technique (ClipOval + ImageFiltered(blur) + Container gradient) is actually used and visibly contributes",
+          "method": "inspect the final DSL for the tags and the PNG for the effect"
+        }
+      ]
+    },
+    {
+      "id": "case-02",
+      "title": "搬家空间估算卡",
+      "audience": "准备搬家的住户",
+      "use_context": "搬家顾问现场展示",
+      "user_goal": "看懂 12 箱如何摆进房间并估算体积",
+      "content_basis": "虚构搬家公司与示例户型",
+      "visual_intent": "先用平面坐标画房间与箱子，再用 16 值矩阵整体投影成等距视角",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "technique": "Transform 16-value column-major matrix (isometric projection of a whole Stack)",
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 轻搬 / 空间估算 / 12 箱 / 等距视图 / 3.2 m³",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K4",
+          "condition": "volume = sum of box volumes (documented example numbers)",
+          "method": "recomputed from the source data in the generator"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        },
+        {
+          "id": "K6",
+          "condition": "the declared technique (Transform 16-value column-major matrix (isometric projection of a whole Stack)) is actually used and visibly contributes",
+          "method": "inspect the final DSL for the tags and the PNG for the effect"
+        }
+      ]
+    },
+    {
+      "id": "case-03",
+      "title": "独立杂志封面",
+      "audience": "独立出版读者",
+      "use_context": "书展与订阅",
+      "user_goal": "被封面吸引并知道期号主题",
+      "content_basis": "虚构刊物 NOISE/NOTE",
+      "visual_intent": "ColorFiltered 双色调统一整版几何拼贴，textShadow 压住大标题",
+      "dimensions": [
+        1000,
+        1400
+      ],
+      "technique": "ColorFiltered(color, blendMode) + Text textShadow + letterSpacing",
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: NOISE / NOTE / 第 04 期 / 结构 / 2026 冬",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 18px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        },
+        {
+          "id": "K6",
+          "condition": "the declared technique (ColorFiltered(color, blendMode) + Text textShadow + letterSpacing) is actually used and visibly contributes",
+          "method": "inspect the final DSL for the tags and the PNG for the effect"
+        }
+      ]
+    },
+    {
+      "id": "case-04",
+      "title": "咖啡馆菜单",
+      "audience": "店内顾客",
+      "use_context": "桌面立牌",
+      "user_goal": "快速选一杯并知道价格",
+      "content_basis": "虚构咖啡店与菜单",
+      "visual_intent": "Row/Column + Expanded 弹性列，点线引导与价格右对齐",
+      "dimensions": [
+        900,
+        1200
+      ],
+      "technique": "Row / Column / Expanded flex layout",
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 磨豆社 / 手冲 / 拿铁 / 价格 / 元",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        },
+        {
+          "id": "K6",
+          "condition": "the declared technique (Row / Column / Expanded flex layout) is actually used and visibly contributes",
+          "method": "inspect the final DSL for the tags and the PNG for the effect"
+        }
+      ]
+    },
+    {
+      "id": "case-05",
+      "title": "演出门票",
+      "audience": "购票观众",
+      "use_context": "手机电子票与现场验票",
+      "user_goal": "找到座位、时间与入口",
+      "content_basis": "虚构演出",
+      "visual_intent": "ClipPath 用 SVG 路径裁出票根缺口，EVEN_ODD 镂空，双栏票面",
+      "dimensions": [
+        1200,
+        520
+      ],
+      "technique": "ClipPath path (SVG d) + fillRule EVEN_ODD + ClipRect",
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 入场券 / SUBPHASE / A 区 / 32 排 / 入口 / 2026.12.05",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 14px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        },
+        {
+          "id": "K6",
+          "condition": "the declared technique (ClipPath path (SVG d) + fillRule EVEN_ODD + ClipRect) is actually used and visibly contributes",
+          "method": "inspect the final DSL for the tags and the PNG for the effect"
+        }
+      ]
+    },
+    {
+      "id": "case-06",
+      "title": "天气玻璃卡",
+      "audience": "手机桌面小组件用户",
+      "use_context": "锁屏小组件预览",
+      "user_goal": "3 秒读到当前天气与建议",
+      "content_basis": "示例天气数据",
+      "visual_intent": "BackdropFilter 磨砂玻璃压在渐变天空上，ClipRRect 圆角",
+      "dimensions": [
+        800,
+        800
+      ],
+      "technique": "BackdropFilter(sigma) + ClipRRect + gradient sky",
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 临川 / 22° / 多云 / 湿度 / 微风",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        },
+        {
+          "id": "K6",
+          "condition": "the declared technique (BackdropFilter(sigma) + ClipRRect + gradient sky) is actually used and visibly contributes",
+          "method": "inspect the final DSL for the tags and the PNG for the effect"
+        }
+      ]
+    },
+    {
+      "id": "case-07",
+      "title": "语言学习抽认卡",
+      "audience": "日语初学者",
+      "use_context": "手机横屏或打印",
+      "user_goal": "记住一组假名与例句",
+      "content_basis": "示例词句",
+      "visual_intent": "Emoji 图标 + 大字假名 + 例句与注音，双卡并排",
+      "dimensions": [
+        1000,
+        700
+      ],
+      "technique": "Emoji + Text hierarchy + Row layout",
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: あ / い / あめ / いぬ / 雨 / 犬",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        },
+        {
+          "id": "K6",
+          "condition": "the declared technique (Emoji + Text hierarchy + Row layout) is actually used and visibly contributes",
+          "method": "inspect the final DSL for the tags and the PNG for the effect"
+        }
+      ]
+    },
+    {
+      "id": "case-08",
+      "title": "二十四节气长卷",
+      "audience": "文化展览观众",
+      "use_context": "展墙横条",
+      "user_goal": "一眼看到全年节气顺序与季节色",
+      "content_basis": "节气名称（传统内容）",
+      "visual_intent": "程序化生成 24 段色带与名目，Opacity 叠层，ClipRect 收边",
+      "dimensions": [
+        1600,
+        600
+      ],
+      "technique": "procedural composition + Opacity + ClipRect",
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 立春 / 夏至 / 秋分 / 冬至 / 二十四节气",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 14px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        },
+        {
+          "id": "K6",
+          "condition": "the declared technique (procedural composition + Opacity + ClipRect) is actually used and visibly contributes",
+          "method": "inspect the final DSL for the tags and the PNG for the effect"
+        }
+      ]
+    },
+    {
+      "id": "case-09",
+      "title": "睡眠周期图卡",
+      "audience": "关注睡眠的普通人",
+      "use_context": "健康科普海报",
+      "user_goal": "理解一晚 4 个睡眠周期与深浅睡比例",
+      "content_basis": "示意数据（非医学建议）",
+      "visual_intent": "精确几何：按分钟绘制的周期柱与阶段带，网格与比例可核对",
+      "dimensions": [
+        1080,
+        1350
+      ],
+      "technique": "computed geometry + rounded bars + clipped stage bands",
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 睡眠周期 / 浅睡 / 深睡 / REM / 约 90 分钟",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K4",
+          "condition": "cycle minutes sum to 90; stage minutes sum to the night total",
+          "method": "recomputed from the source data in the generator"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        },
+        {
+          "id": "K6",
+          "condition": "the declared technique (computed geometry + rounded bars + clipped stage bands) is actually used and visibly contributes",
+          "method": "inspect the final DSL for the tags and the PNG for the effect"
+        }
+      ]
+    },
+    {
+      "id": "case-10",
+      "title": "字体标本页",
+      "audience": "设计学生",
+      "use_context": "A3 打印或屏幕",
+      "user_goal": "比较同一字体的字重、字号与字距",
+      "content_basis": "自拟字样",
+      "visual_intent": "Text 的字号/字重/字距/maxLines 对照，标注线与网格",
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "technique": "Text typography matrix + maxLines/ellipsis + baseline guides",
+      "criteria": [
+        {
+          "id": "K1",
+          "condition": "all required content present: 字体标本 / Noto Serif CJK SC / Inter / 字距 / 字号",
+          "method": "text search in the final DSL + visual check"
+        },
+        {
+          "id": "K2",
+          "condition": "no reserved text frame overlaps another",
+          "method": "axis-aligned frame intersection in the checks script"
+        },
+        {
+          "id": "K3",
+          "condition": "body text >= 16px at the target size",
+          "method": "font sizes extracted from the final DSL"
+        },
+        {
+          "id": "K5",
+          "condition": "final PNG viewed and every observed defect fixed",
+          "method": "image tool inspection of final.png"
+        },
+        {
+          "id": "K6",
+          "condition": "the declared technique (Text typography matrix + maxLines/ellipsis + baseline guides) is actually used and visibly contributes",
+          "method": "inspect the final DSL for the tags and the PNG for the effect"
+        }
+      ]
+    }
+  ]
+}
